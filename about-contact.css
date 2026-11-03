@@ -1,0 +1,668 @@
+/* ==========================================================================
+   SANJOG MATRIMONIAL - ABOUT & CONTACT UNIFIED STYLESHEET (about-contact.css)
+   Combines About Us and Contact/Support modules with premium responsive design
+   ========================================================================== */
+
+/* 1. Main Page Wrapper & Section Spacing */
+.about-contact-page {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 10px 0 60px 0;
+}
+
+.ac-section {
+  margin-bottom: 56px;
+}
+
+.ac-section-header {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 36px auto;
+}
+
+.ac-eyebrow {
+  display: inline-block;
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+  padding: 4px 14px;
+  background: rgba(141, 63, 80, 0.08);
+  border-radius: var(--radius-full);
+}
+
+.ac-section-title {
+  font-family: var(--font-heading);
+  font-size: 2.25rem;
+  color: var(--text-dark);
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+
+.ac-section-subtitle {
+  font-size: 15px;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+/* 2. Hero Section */
+.ac-hero {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(247, 237, 226, 0.6) 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 48px 36px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+.ac-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+}
+
+.ac-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(141, 63, 80, 0.1);
+  color: var(--primary);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  padding: 6px 16px;
+  border-radius: var(--radius-full);
+  margin-bottom: 16px;
+}
+
+.ac-hero-title {
+  font-family: var(--font-heading);
+  font-size: 2.85rem;
+  color: var(--text-dark);
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+
+.ac-hero-desc {
+  font-size: 1.15rem;
+  color: var(--text-muted);
+  max-width: 820px;
+  margin: 0 auto 28px auto;
+  line-height: 1.75;
+}
+
+.ac-quick-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.ac-quick-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-dark);
+  text-decoration: none;
+  transition: var(--transition);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.ac-quick-pill:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+/* 3. About Sanjog & Story (Balanced 2-Column Split) */
+.ac-story-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 32px;
+  align-items: stretch;
+}
+
+.ac-story-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 36px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.ac-card-eyebrow {
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  margin-bottom: 6px;
+}
+
+.ac-card-heading {
+  font-family: var(--font-heading);
+  font-size: 1.85rem;
+  color: var(--text-dark);
+  margin-bottom: 18px;
+  line-height: 1.3;
+}
+
+.ac-story-text {
+  font-size: 15px;
+  color: var(--text-dark);
+  line-height: 1.8;
+  margin-bottom: 18px;
+}
+
+.ac-story-text strong {
+  color: var(--primary-dark);
+}
+
+.ac-story-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-light);
+}
+
+.ac-story-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-cream);
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-dark);
+}
+
+/* Quote & Philosophy Card */
+.ac-quote-card {
+  background: linear-gradient(135deg, #ffffff 0%, var(--bg-cream) 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 36px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.ac-quote-icon {
+  font-family: var(--font-brand);
+  font-size: 4rem;
+  line-height: 1;
+  color: rgba(141, 63, 80, 0.2);
+  margin-bottom: -10px;
+}
+
+.ac-quote-text {
+  font-family: var(--font-brand);
+  font-size: 1.45rem;
+  font-style: italic;
+  color: var(--primary-dark);
+  line-height: 1.6;
+  border-left: 4px solid var(--primary);
+  padding-left: 20px;
+  margin: 12px 0 24px 0;
+}
+
+.ac-quote-author {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding-left: 24px;
+}
+
+.ac-quote-features {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ac-quote-feat-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13.5px;
+  color: var(--text-dark);
+}
+
+.ac-quote-feat-item span.icon {
+  font-size: 1.15rem;
+  color: var(--primary);
+}
+
+/* 4. Our Core Pillars (3 Equal-Width Cards) */
+.ac-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+}
+
+.ac-pillar-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 32px 26px;
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ac-pillar-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary-light);
+}
+
+.ac-pillar-icon {
+  width: 64px;
+  height: 64px;
+  background: rgba(141, 63, 80, 0.08);
+  border: 1px solid rgba(141, 63, 80, 0.15);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  margin-bottom: 18px;
+  transition: var(--transition);
+}
+
+.ac-pillar-card:hover .ac-pillar-icon {
+  background: rgba(141, 63, 80, 0.15);
+  transform: scale(1.08);
+}
+
+.ac-pillar-title {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  color: var(--text-dark);
+  margin-bottom: 10px;
+}
+
+.ac-pillar-desc {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+/* 5. Contact Section & Offices (Balanced 2-Column Grid) */
+.ac-contact-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 32px;
+  align-items: start;
+}
+
+/* Left: Send an Inquiry Card */
+.ac-inquiry-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 36px;
+  box-shadow: var(--shadow-sm);
+}
+
+.ac-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.ac-form-group {
+  margin-bottom: 16px;
+}
+
+.ac-form-group:last-of-type {
+  margin-bottom: 24px;
+}
+
+.ac-form-label {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-dark);
+  margin-bottom: 6px;
+}
+
+.ac-form-input,
+.ac-form-select,
+.ac-form-textarea {
+  width: 100%;
+  padding: 11px 14px;
+  font-size: 14px;
+  font-family: var(--font-body);
+  color: var(--text-dark);
+  background-color: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  transition: var(--transition);
+  outline: none;
+}
+
+.ac-form-input:focus,
+.ac-form-select:focus,
+.ac-form-textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(141, 63, 80, 0.12);
+}
+
+.ac-form-textarea {
+  resize: vertical;
+  min-height: 105px;
+}
+
+/* Right: Campus & Corporate Offices Card */
+.ac-offices-column {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.ac-offices-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 34px;
+  box-shadow: var(--shadow-sm);
+}
+
+.ac-office-item {
+  margin-bottom: 20px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.ac-office-item:last-of-type {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.ac-office-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+
+.ac-office-address {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-left: 22px;
+}
+
+/* Contact Channels Box */
+.ac-channels-card {
+  background: linear-gradient(135deg, var(--bg-cream) 0%, #ffffff 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+}
+
+.ac-channels-title {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  color: var(--text-dark);
+  margin-bottom: 16px;
+}
+
+.ac-channel-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 14px;
+  font-size: 13.5px;
+}
+
+.ac-channel-row:last-child {
+  margin-bottom: 0;
+}
+
+.ac-channel-icon {
+  width: 32px;
+  height: 32px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.ac-channel-info {
+  line-height: 1.5;
+}
+
+.ac-channel-info strong {
+  display: block;
+  color: var(--text-dark);
+  font-size: 13px;
+  margin-bottom: 2px;
+}
+
+.ac-channel-info span,
+.ac-channel-info a {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.ac-channel-info a:hover {
+  color: var(--primary);
+}
+
+/* 6. Frequently Asked Questions (Accordion) */
+.ac-faq-wrapper {
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.faq-item {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  margin-bottom: 14px;
+  overflow: hidden;
+  transition: var(--transition);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+}
+
+.faq-item:hover {
+  border-color: var(--primary-light);
+}
+
+.faq-item[open] {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.faq-summary {
+  padding: 18px 22px;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--text-dark);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+  transition: var(--transition);
+}
+
+.faq-summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-summary::after {
+  content: '+';
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: var(--primary);
+  transition: transform 0.2s ease;
+  line-height: 1;
+}
+
+details[open] .faq-summary {
+  color: var(--primary-dark);
+  background: rgba(141, 63, 80, 0.03);
+}
+
+details[open] .faq-summary::after {
+  content: '−';
+}
+
+.faq-content {
+  padding: 8px 22px 20px 22px;
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.7;
+  border-top: 1px solid transparent;
+}
+
+details[open] .faq-content {
+  border-top-color: var(--border-light);
+}
+
+/* 7. Bottom Call-To-Action Banner */
+.ac-cta-banner {
+  background: linear-gradient(135deg, rgba(141, 63, 80, 0.08) 0%, rgba(212, 163, 115, 0.12) 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 40px 32px;
+  text-align: center;
+  margin-top: 48px;
+}
+
+.ac-cta-title {
+  font-family: var(--font-heading);
+  font-size: 1.9rem;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+
+.ac-cta-desc {
+  font-size: 15px;
+  color: var(--text-muted);
+  max-width: 620px;
+  margin: 0 auto 24px auto;
+}
+
+.ac-cta-actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* 8. Responsive Design Breakpoints */
+@media (max-width: 1024px) {
+  .ac-story-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  
+  .ac-contact-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 860px) {
+  .ac-pillars-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  
+  .ac-hero-title {
+    font-size: 2.3rem;
+  }
+  
+  .ac-hero {
+    padding: 36px 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .ac-pillars-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .ac-form-row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .ac-hero-title {
+    font-size: 1.95rem;
+  }
+
+  .ac-hero-desc {
+    font-size: 1rem;
+  }
+
+  .ac-inquiry-card,
+  .ac-offices-card,
+  .ac-story-card,
+  .ac-quote-card {
+    padding: 24px 20px;
+  }
+
+  .ac-quick-links {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .ac-quick-pill {
+    width: 100%;
+    justify-content: center;
+  }
+}

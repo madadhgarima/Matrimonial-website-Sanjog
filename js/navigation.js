@@ -65,18 +65,43 @@
         else if (text.includes('message')) link.setAttribute('href', 'messages.html');
         else if (text.includes('notification')) link.setAttribute('href', 'notifications.html');
         else if (text.includes('profile')) link.setAttribute('href', 'my-profile.html');
-        else if (text.includes('about')) link.setAttribute('href', 'about.html');
-        else if (text.includes('contact')) link.setAttribute('href', 'contact.html');
+        else if (text.includes('about')) link.setAttribute('href', 'about-contact.html');
+        else if (text.includes('contact')) link.setAttribute('href', 'about-contact.html#contact-section');
       }
 
       // Mark active link
-      const targetHref = link.getAttribute('href');
-      if (targetHref === currentPath || (currentPath === '' && targetHref === 'index.html')) {
+      const targetHref = link.getAttribute('href') || '';
+      const targetBase = targetHref.split('#')[0];
+      const targetHash = targetHref.includes('#') ? '#' + targetHref.split('#')[1] : '';
+
+      if (currentPath === 'about-contact.html') {
+        const currentHash = window.location.hash;
+        if (currentHash === '#contact-section' || currentHash === '#contact' || currentHash === '#offices-section') {
+          if (targetHash === '#contact-section' || link.textContent.trim().toLowerCase().includes('contact')) {
+            link.classList.add('active');
+          } else {
+            link.classList.remove('active');
+          }
+        } else {
+          if (targetBase === 'about-contact.html' && (!targetHash || link.textContent.trim().toLowerCase().includes('about'))) {
+            link.classList.add('active');
+          } else {
+            link.classList.remove('active');
+          }
+        }
+      } else if (targetBase === currentPath || (currentPath === '' && targetBase === 'index.html')) {
         link.classList.add('active');
       } else {
         link.classList.remove('active');
       }
     });
+
+    if (currentPath === 'about-contact.html' && !window.__acHashListenerAttached) {
+      window.__acHashListenerAttached = true;
+      window.addEventListener('hashchange', () => {
+        initNavbar();
+      });
+    }
 
     // Close mobile hamburger menu on link click
     const navToggle = document.getElementById('nav-toggle');

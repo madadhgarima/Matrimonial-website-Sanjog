@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- ==========================================================================
+       SANJOG MATRIMONIAL - ABOUT & CONTACT (about-contact.html)
+       Brand: Sanjog Matrimonial (Tagline: "Choose Your Forever")
+       Unified About Sanjog story, core pillars, counselor inquiry form,
+       campus & corporate offices, and interactive FAQ support.
+       ========================================================================== -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us &amp; Contact Support | Sanjog Matrimonial</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="about-contact.css">
+</head>
+
+<body>
+
+  <!-- ==========================================================
+       HEADER & NAVIGATION BAR
+       ========================================================== -->
+  <header class="navbar">
+    <div class="container nav-container">
+
+      <!-- Sanjog Brand Identity (Logo Image + Romantic Serif Font) -->
+      <a href="index.html" class="brand-logo" aria-label="Sanjog Matrimonial Homepage">
+        <img src="loginimages/logo.jpeg" alt="Sanjog Logo" class="brand-logo-img">
+        <div class="logo-text">
+          <span class="logo-main">Sanjog</span>
+          <span class="logo-tagline">Choose Your Forever</span>
+        </div>
+      </a>
+
+      <!-- Mobile Hamburger Checkbox Toggle -->
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-label" aria-label="Toggle Navigation">
+        <span></span>
+      </label>
+
+      <!-- Main Navigation Links -->
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="find-matches.html" class="nav-link">Find Matches</a>
+        <a href="my-matches.html" class="nav-link">My Matches</a>
+        <a href="shortlisted.html" class="nav-link">Favorites</a>
+        <a href="messages.html" class="nav-link">Messages</a>
+        <a href="notifications.html" class="nav-link">Notifications</a>
+        <a href="my-profile.html" class="nav-link">Profile</a>
+        <a href="about-contact.html" class="nav-link active">About</a>
+        <a href="about-contact.html#contact-section" class="nav-link">Contact</a>
+      </nav>
+
+      <!-- Desktop Action Buttons (Dynamically synced by auth state) -->
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+        <a href="signup.html" class="btn btn-primary btn-sm">Register</a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ==========================================================
+       MAIN CONTENT: ABOUT & CONTACT UNIFIED EXPERIENCE
+       ========================================================== -->
+  <main class="main-content container">
+    <div class="about-contact-page">
+
+      <!-- 1. HERO SECTION -->
+      <section class="ac-hero">
+        <div class="ac-hero-badge">
+          <span>✨</span> The Sanjog Philosophy
+        </div>
+        <h1 class="ac-hero-title">Meet. Connect. Find Your Sanjog.</h1>
+        <p class="ac-hero-desc">
+          Founded on the timeless principle that marriage is not merely the union of two individuals, but the sacred
+          blending of two families, values, and traditions.
+        </p>
+        <div class="ac-quick-links">
+          <a href="#story-section" class="ac-quick-pill">📖 The Sanjog Story</a>
+          <a href="#pillars-section" class="ac-quick-pill">🛡️ Our Core Pillars</a>
+          <a href="#contact-section" class="ac-quick-pill">✉️ Send an Inquiry</a>
+          <a href="#offices-section" class="ac-quick-pill">📍 Campus &amp; Corporate Offices</a>
+          <a href="#faq-section" class="ac-quick-pill">❓ Frequently Asked Questions</a>
+        </div>
+      </section>
+
+      <!-- 2. ABOUT SANJOG & STORY (Balanced 2-Column Grid) -->
+      <section id="story-section" class="ac-section">
+        <div class="ac-story-grid">
+
+          <!-- Left Column: The Sanjog Story Narrative -->
+          <article class="ac-story-card">
+            <div>
+              <span class="ac-card-eyebrow">Our Heritage &amp; Purpose</span>
+              <h2 class="ac-card-heading">The Sanjog Story</h2>
+              <p class="ac-story-text">
+                In a digital era crowded with casual dating apps and superficial swipe mechanisms, <strong>Sanjog
+                  Matrimonial</strong> was crafted to provide an oasis of authenticity, trust, and reverence for
+                traditional Indian matchmaking.
+              </p>
+              <p class="ac-story-text">
+                We believe that finding a life companion requires understanding core personal values, lifestyle habits,
+                intellectual wavelength, family heritage, and shared life goals. Sanjog combines manual verification and
+                compatibility principles to help families connect with dignity and confidence.
+              </p>
+            </div>
+            <div class="ac-story-badges">
+              <span class="ac-story-tag">🕊️ Sacred Family Traditions</span>
+              <span class="ac-story-tag">🔍 Manual Profile Curation</span>
+              <span class="ac-story-tag">💍 Lifelong Companionship</span>
+            </div>
+          </article>
+
+          <!-- Right Column: Philosophy Quote & Commitments -->
+          <aside class="ac-quote-card">
+            <div>
+              <div class="ac-quote-icon">“</div>
+              <blockquote class="ac-quote-text">
+                Where meaningful connections turn into beautiful beginnings. Where hearts unite and families celebrate
+                eternal beginnings.
+              </blockquote>
+              <div class="ac-quote-author">— Sanjog Matrimonial Guiding Promise</div>
+            </div>
+
+            <div class="ac-quote-features">
+              <div class="ac-quote-feat-item">
+                <span class="icon">✓</span>
+                <span>Handcrafted matchmaking centered on mutual respect</span>
+              </div>
+              <div class="ac-quote-feat-item">
+                <span class="icon">✓</span>
+                <span>Government ID verified profiles for complete peace of mind</span>
+              </div>
+              <div class="ac-quote-feat-item">
+                <span class="icon">✓</span>
+                <span>Confidential counselor assistance available every step</span>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </section>
+
+      <!-- 3. OUR CORE PILLARS (3 Equal-Width Cards) -->
+      <section id="pillars-section" class="ac-section">
+        <div class="ac-section-header">
+          <span class="ac-eyebrow">What Sets Us Apart</span>
+          <h2 class="ac-section-title">Our Core Pillars</h2>
+          <p class="ac-section-subtitle">
+            Three foundational commitments ensuring every profile and interaction is authentic, safe, and aligned with
+            your family values.
+          </p>
+        </div>
+
+        <div class="ac-pillars-grid">
+
+          <!-- Pillar 1 -->
+          <div class="ac-pillar-card">
+            <div class="ac-pillar-icon" aria-hidden="true">🛡️</div>
+            <h3 class="ac-pillar-title">100% Manually Verified</h3>
+            <p class="ac-pillar-desc">
+              Strict government ID check and phone authentication before profiles can initiate contact, ensuring an
+              authentic community free from fake profiles.
+            </p>
+          </div>
+
+          <!-- Pillar 2 -->
+          <div class="ac-pillar-card">
+            <div class="ac-pillar-icon" aria-hidden="true">🔒</div>
+            <h3 class="ac-pillar-title">Strict Privacy Control</h3>
+            <p class="ac-pillar-desc">
+              Granular photo blurring and contact reveal preferences protect candidate dignity, giving you total control
+              over who views your personal details.
+            </p>
+          </div>
+
+          <!-- Pillar 3 -->
+          <div class="ac-pillar-card">
+            <div class="ac-pillar-icon" aria-hidden="true">🕉️</div>
+            <h3 class="ac-pillar-title">Cultural &amp; Compatibility Match</h3>
+            <p class="ac-pillar-desc">
+              Traditional values alignment paired with career, education, and lifestyle synergy, fostering harmony
+              between individuals and families alike.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 4. CONTACT & CAMPUS OFFICES SECTION (Balanced 2-Column Grid) -->
+      <section id="contact-section" class="ac-section">
+        <div class="ac-section-header">
+          <span class="ac-eyebrow">Get In Touch</span>
+          <h2 class="ac-section-title">Connect with Our Matchmaking Team</h2>
+          <p class="ac-section-subtitle">
+            Have questions about matchmaking, profile verification, or compatibility? Our counselors are here to help
+            your family.
+          </p>
+        </div>
+
+        <div class="ac-contact-grid">
+
+          <!-- Left Column: Send an Inquiry Form -->
+          <div class="ac-inquiry-card">
+            <span class="ac-card-eyebrow">Counselor Support Desk</span>
+            <h3 class="ac-card-heading" style="font-size: 1.65rem; margin-bottom: 8px;">Send an Inquiry</h3>
+            <p style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 24px;">
+              Our dedicated matchmaking counselors respond promptly within 4 working hours.
+            </p>
+
+            <form id="contact-form" action="#" method="POST" novalidate>
+              <div id="contact-status-msg" style="display: none; padding: 12px 16px; border-radius: var(--radius-sm); font-size: 14px; margin-bottom: 18px; font-weight: 500;"></div>
+
+              <div class="ac-form-row">
+                <div>
+                  <label class="ac-form-label" for="c-name">Your Full Name <span style="color: var(--primary);">*</span></label>
+                  <input type="text" id="c-name" name="name" class="ac-form-input" placeholder="e.g. Rajesh Mehra" required>
+                </div>
+                <div>
+                  <label class="ac-form-label" for="c-email">Email Address <span style="color: var(--primary);">*</span></label>
+                  <input type="email" id="c-email" name="email" class="ac-form-input" placeholder="name@example.com" required>
+                </div>
+              </div>
+
+              <div class="ac-form-row">
+                <div>
+                  <label class="ac-form-label" for="c-phone">Phone Number <span style="color: var(--primary);">*</span></label>
+                  <input type="tel" id="c-phone" name="phone" class="ac-form-input" placeholder="+91 98765 43210" required>
+                </div>
+                <div>
+                  <label class="ac-form-label" for="c-subject">Assistance Needed</label>
+                  <select id="c-subject" name="subject" class="ac-form-select">
+                    <option value="verification">Profile Verification Inquiry</option>
+                    <option value="compatibility">Compatibility &amp; Preference Matching</option>
+                    <option value="counselor">Dedicated Matchmaker Consultation</option>
+                    <option value="technical">Technical Account Support</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="ac-form-group">
+                <label class="ac-form-label" for="c-message">Your Message / Query <span style="color: var(--primary);">*</span></label>
+                <textarea id="c-message" name="message" class="ac-form-textarea" rows="4"
+                  placeholder="Describe your requirement, family background, or questions in detail..." required></textarea>
+              </div>
+
+              <button type="submit" id="contact-submit-btn" class="btn btn-primary btn-block btn-lg" style="box-shadow: var(--shadow-sm);">
+                Submit Inquiry
+              </button>
+            </form>
+          </div>
+
+          <!-- Right Column: Campus & Corporate Offices Details -->
+          <div id="offices-section" class="ac-offices-column">
+
+            <!-- Offices Card -->
+            <div class="ac-offices-card">
+              <span class="ac-card-eyebrow">Physical Locations</span>
+              <h3 class="ac-card-heading" style="font-size: 1.5rem; margin-bottom: 20px;">
+                Campus &amp; Corporate Offices
+              </h3>
+
+              <div class="ac-office-item">
+                <div class="ac-office-badge">
+                  <span>📍</span> Chitkara University Innovation Desk
+                </div>
+                <p class="ac-office-address">
+                  Chandigarh-Patiala National Highway (NH-64), Village Jhansla, Rajpura, Punjab 140401
+                </p>
+              </div>
+
+              <div class="ac-office-item">
+                <div class="ac-office-badge">
+                  <span>📍</span> Regional Corporate Office (Delhi NCR)
+                </div>
+                <p class="ac-office-address">
+                  Statesman House, Barakhamba Road, Connaught Place, New Delhi - 110001
+                </p>
+              </div>
+            </div>
+
+            <!-- Direct Contact Channels Card -->
+            <div class="ac-channels-card">
+              <h4 class="ac-channels-title">Direct Contact Channels</h4>
+
+              <div class="ac-channel-row">
+                <div class="ac-channel-icon" aria-hidden="true">📞</div>
+                <div class="ac-channel-info">
+                  <strong>Helpline Number</strong>
+                  <span>+91 XXXXXXXXXX</span>
+                </div>
+              </div>
+
+              <div class="ac-channel-row">
+                <div class="ac-channel-icon" aria-hidden="true">✉</div>
+                <div class="ac-channel-info">
+                  <strong>Support Email Desks</strong>
+                  <a href="mailto:support@sanjog.in">support@sanjog.in</a> / <a href="mailto:counselors@sanjog.in">counselors@sanjog.in</a>
+                </div>
+              </div>
+
+              <div class="ac-channel-row">
+                <div class="ac-channel-icon" aria-hidden="true">⏰</div>
+                <div class="ac-channel-info">
+                  <strong>Counseling Working Hours</strong>
+                  <span>Monday – Saturday: 9:00 AM – 7:00 PM IST</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 5. FREQUENTLY ASKED QUESTIONS (Accordion) -->
+      <section id="faq-section" class="ac-section">
+        <div class="ac-section-header">
+          <span class="ac-eyebrow">Got Questions?</span>
+          <h2 class="ac-section-title">Frequently Asked Questions</h2>
+          <p class="ac-section-subtitle">
+            Find immediate answers to common questions about verification, privacy, family-managed profiles, and matchmaking.
+          </p>
+        </div>
+
+        <div class="ac-faq-wrapper">
+
+          <details class="faq-item" open>
+            <summary class="faq-summary">How does Sanjog verify profiles?</summary>
+            <div class="faq-content">
+              Every profile on Sanjog undergoes a multi-step verification process including Government ID check
+              (Aadhaar/Passport/Driving License), contact number OTP verification, and educational degree validation.
+              Profiles that complete all verifications receive our green Verified Badge.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">Is my photograph and phone number private?</summary>
+            <div class="faq-content">
+              Absolutely. Sanjog provides complete photo and contact privacy controls. You can choose to blur your photo to
+              unregistered visitors, reveal your telephone number only to accepted interests, or keep your details private
+              upon request.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">Can parents create and manage a profile?</summary>
+            <div class="faq-content">
+              Yes! Over 45% of Sanjog profiles are managed by loving parents and siblings. During signup, you can simply
+              select "Creating profile for Daughter/Son" and provide candidate details alongside parent contact numbers.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">What is Compatibility Matching on Sanjog?</summary>
+            <div class="faq-content">
+              Our platform integrates personality, lifestyle, education, family values, and preferences to calculate
+              compatibility for lifelong harmony and mutual respect.
+            </div>
+          </details>
+
+        </div>
+      </section>
+
+      <!-- 6. BOTTOM CALL-TO-ACTION BANNER -->
+      <section class="ac-cta-banner">
+        <h3 class="ac-cta-title">Ready to Find Your Lifelong Partner?</h3>
+        <p class="ac-cta-desc">
+          Begin your journey towards an authentic, dignified, and joyful companionship today.
+        </p>
+        <div class="ac-cta-actions">
+          <a href="signup.html" class="btn btn-primary btn-lg">Create Your Free Profile</a>
+          <a href="find-matches.html" class="btn btn-outline btn-lg" style="background: #ffffff;">Explore Verified Matches</a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ==========================================================
+       MODULAR SCRIPTS
+       ========================================================== -->
+  <script src="js/storage.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/matches.js"></script>
+  <script src="js/favorites.js"></script>
+  <script src="js/messages.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/profile.js"></script>
+  <script src="js/partner-preferences.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>

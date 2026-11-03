@@ -72,8 +72,8 @@ function Navbar() {
           <a href="messages.html" className="nav-link" onClick={() => setIsMenuOpen(false)}>Messages</a>
           <a href="notifications.html" className="nav-link" onClick={() => setIsMenuOpen(false)}>Notifications</a>
           <a href="my-profile.html" className="nav-link" onClick={() => setIsMenuOpen(false)}>Profile</a>
-          <a href="about.html" className="nav-link" onClick={() => setIsMenuOpen(false)}>About</a>
-          <a href="contact.html" className="nav-link" onClick={() => setIsMenuOpen(false)}>Contact</a>
+          <a href="about-contact.html" className="nav-link" onClick={() => setIsMenuOpen(false)}>About</a>
+          <a href="about-contact.html#contact-section" className="nav-link" onClick={() => setIsMenuOpen(false)}>Contact</a>
         </nav>
 
         {/* Desktop Action Buttons */}

@@ -145,8 +145,8 @@ main.main-content.container {
 
 .notification-card:hover {
   transform: translateY(-2px);
-  border-color: #8D3F50;
-  box-shadow: 0 0 0 2.5px #8D3F50, 0 0 16px rgba(141, 63, 80, 0.45), 0 0 30px rgba(141, 63, 80, 0.22), 0 8px 20px rgba(59, 41, 44, 0.12);
+  border-color: var(--border);
+  box-shadow: 0 6px 18px rgba(59, 41, 44, 0.08);
 }
 
 .notification-card.unread {
@@ -234,9 +234,9 @@ main.main-content.container {
 }
 
 .my-match-card:hover {
-  transform: translateY(-3px);
-  border-color: #8D3F50;
-  box-shadow: 0 0 0 2.5px #8D3F50, 0 0 18px rgba(141, 63, 80, 0.45), 0 0 32px rgba(141, 63, 80, 0.22), 0 10px 24px rgba(59, 41, 44, 0.14);
+  transform: translateY(-2px);
+  border-color: var(--border);
+  box-shadow: 0 6px 18px rgba(59, 41, 44, 0.08);
 }
 
 .profile-fav-btn.active {
@@ -329,4 +329,20 @@ main.main-content.container {
     background-color: #F8F3EC !important;
     background-image: none !important;
   }
+}
+
+/* Override page-specific card hover glow inside all inner pages */
+.sanjog-inner-page .profile-card:hover,
+.sanjog-inner-page .feature-card:hover,
+.sanjog-inner-page .testimonial-card:hover,
+.sanjog-inner-page .notification-card:hover,
+.sanjog-inner-page .my-match-card:hover,
+.sanjog-inner-page .story-card:hover,
+.sanjog-inner-page .pillar-card:hover,
+.sanjog-inner-page .contact-card:hover,
+.sanjog-inner-page .biodata-top-card:hover,
+.sanjog-inner-page .biodata-card:hover {
+  transform: translateY(-2px) !important;
+  border-color: var(--border) !important;
+  box-shadow: 0 6px 18px rgba(59, 41, 44, 0.08) !important;
 }

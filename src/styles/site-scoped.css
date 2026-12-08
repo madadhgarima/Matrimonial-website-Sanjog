@@ -223,9 +223,9 @@
 }
 
 .sanjog-inner-page .profile-card:hover {
-  transform: translateY(-5px);
-  border-color: #8D3F50;
-  box-shadow: 0 0 0 2.5px #8D3F50, 0 0 18px rgba(141, 63, 80, 0.45), 0 0 32px rgba(141, 63, 80, 0.22), 0 12px 28px rgba(59, 41, 44, 0.14);
+  transform: translateY(-2px);
+  border-color: var(--border);
+  box-shadow: 0 6px 18px rgba(59, 41, 44, 0.08);
 }
 
 .sanjog-inner-page .profile-card-img-wrap {
@@ -432,8 +432,8 @@
 
 .sanjog-inner-page .notification-card:hover {
   transform: translateY(-2px);
-  border-color: #8D3F50;
-  box-shadow: 0 0 0 2.5px #8D3F50, 0 0 16px rgba(141, 63, 80, 0.45), 0 0 30px rgba(141, 63, 80, 0.22), 0 8px 20px rgba(59, 41, 44, 0.12);
+  border-color: var(--border);
+  box-shadow: 0 6px 18px rgba(59, 41, 44, 0.08);
 }
 
 .sanjog-inner-page .notification-card.unread {

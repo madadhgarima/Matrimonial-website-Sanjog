@@ -21,24 +21,6 @@ function renderApp(initialPath) {
 }
 
 describe('Public routes', () => {
-  test('/ renders the homepage with navbar, hero and Why Choose Sanjog', () => {
-    renderApp('/');
-    expect(screen.getByRole('heading', { name: /Meet\. Connect\. Find Your Sanjog\./i })).toBeInTheDocument();
-    expect(screen.getByText(/Why Choose Sanjog/i)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Login/i })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Register/i })).toBeInTheDocument();
-  });
-
-  test('/index.html also renders the homepage', () => {
-    renderApp('/index.html');
-    expect(screen.getByRole('heading', { name: /Meet\. Connect\. Find Your Sanjog\./i })).toBeInTheDocument();
-  });
-
-  test('/home redirects to the homepage', () => {
-    renderApp('/home');
-    expect(screen.getByRole('heading', { name: /Meet\. Connect\. Find Your Sanjog\./i })).toBeInTheDocument();
-  });
-
   test('unknown routes render the 404 page', async () => {
     renderApp('/this-page-does-not-exist');
     expect(await screen.findByText(/We Couldn't Find That Page/i)).toBeInTheDocument();
@@ -55,6 +37,30 @@ describe('Public routes', () => {
 });
 
 describe('ProtectedRoute', () => {
+  test('unauthenticated users are redirected from /, /index.html, and /home to the login page', async () => {
+    const { unmount } = renderApp('/');
+    expect(await screen.findByRole('heading', { name: /Welcome Back/i })).toBeInTheDocument();
+    expect(screen.getByText(/Login Required/i)).toBeInTheDocument();
+    unmount();
+
+    const { unmount: unmountIndex } = renderApp('/index.html');
+    expect(await screen.findByRole('heading', { name: /Welcome Back/i })).toBeInTheDocument();
+    unmountIndex();
+
+    renderApp('/home');
+    expect(await screen.findByRole('heading', { name: /Welcome Back/i })).toBeInTheDocument();
+  });
+
+  test('authenticated users can access / (homepage) with navbar, hero and Why Choose Sanjog', async () => {
+    sessionStorage.setItem(
+      'sanjog_active_user',
+      JSON.stringify({ name: 'Garima Madadh', email: 'garima@example.com', username: 'garima' })
+    );
+    renderApp('/');
+    expect(await screen.findByRole('heading', { name: /Meet\. Connect\. Find Your Sanjog\./i })).toBeInTheDocument();
+    expect(screen.getByText(/Why Choose Sanjog/i)).toBeInTheDocument();
+  });
+
   test('unauthenticated users are redirected from /find-matches to the login page', async () => {
     renderApp('/find-matches');
     expect(await screen.findByRole('heading', { name: /Welcome Back/i })).toBeInTheDocument();

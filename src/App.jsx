@@ -1,5 +1,5 @@
-import React, { Suspense, lazy } from 'react';
-import { Routes, Route, Navigate } from 'react-router-dom';
+import React, { Suspense, lazy, useEffect } from 'react';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import MainLayout from './layouts/MainLayout.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
 import ToastContainer from './components/ToastContainer.jsx';
@@ -42,6 +42,16 @@ function PageLoader() {
   );
 }
 
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
+      window.scrollTo(0, 0);
+    }
+  }, [pathname]);
+  return null;
+}
+
 /**
  * Top-level App Component
  * Configures React Router routes (public, protected, legacy .html redirects, 404)
@@ -50,14 +60,11 @@ function PageLoader() {
 function App() {
   return (
     <>
+      <ScrollToTop />
       <Suspense fallback={<PageLoader />}>
         <Routes>
           <Route element={<MainLayout />}>
             {/* Public routes */}
-            <Route path="/" element={<Home />} />
-            <Route path="/index.html" element={<Home />} />
-            <Route path="/home" element={<Navigate to="/" replace />} />
-            <Route path="/home.html" element={<Navigate to="/" replace />} />
             <Route path="/welcome" element={<WelcomePage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/login.html" element={<LoginPage />} />
@@ -70,6 +77,11 @@ function App() {
 
             {/* Protected routes (authenticated members only) */}
             <Route element={<ProtectedRoute />}>
+              <Route path="/" element={<Home />} />
+              <Route path="/index.html" element={<Home />} />
+              <Route path="/home" element={<Navigate to="/" replace />} />
+              <Route path="/home.html" element={<Navigate to="/" replace />} />
+
               <Route path="/register" element={<RegisterProfilePage />} />
               <Route path="/register.html" element={<Navigate to="/register" replace />} />
 

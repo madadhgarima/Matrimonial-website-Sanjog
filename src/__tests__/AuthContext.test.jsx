@@ -131,4 +131,30 @@ describe('AuthContext', () => {
     expect(JSON.parse(sessionStorage.getItem('sanjog_active_user')).email).toBe('garima.google@sanjog.com');
     expect(localStorage.getItem('sanjog_remembered_user')).not.toBeNull();
   });
+
+  test('loginWithGoogle accepts custom OAuth / chooser profile details', () => {
+    const { result } = renderHook(() => useAuth(), { wrapper });
+
+    let res;
+    act(() => {
+      res = result.current.loginWithGoogle({
+        name: 'Aarav Verma',
+        email: 'aarav.verma@gmail.com',
+        picture: 'https://example.com/aarav.jpg'
+      });
+    });
+
+    expect(res.ok).toBe(true);
+    expect(res.account).toMatchObject({
+      name: 'Aarav Verma',
+      email: 'aarav.verma@gmail.com',
+      picture: 'https://example.com/aarav.jpg',
+      provider: 'google'
+    });
+    expect(result.current.isLoggedIn).toBe(true);
+    expect(result.current.activeUser).toMatchObject({
+      name: 'Aarav Verma',
+      email: 'aarav.verma@gmail.com'
+    });
+  });
 });

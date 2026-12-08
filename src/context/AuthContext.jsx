@@ -115,18 +115,34 @@ export function AuthProvider({ children }) {
     }
   }, [showToast]);
 
-  const loginWithGoogle = useCallback(() => {
+  const loginWithGoogle = useCallback((googleProfile = {}) => {
     const accounts = getAccounts();
-    const googleEmail = 'garima.google@sanjog.com';
+    const name = (googleProfile?.name || 'Garima Sharma').trim();
+    const email = (googleProfile?.email || 'garima.google@sanjog.com').trim().toLowerCase();
+    const username = email.split('@')[0].replace(/[^a-z0-9_]/gi, '_') || 'google_user';
+    const picture = googleProfile?.picture || '';
+
     let googleAccount = accounts.find(
-      (acc) => acc && (acc.email || '').toLowerCase().trim() === googleEmail
+      (acc) => acc && (acc.email || '').toLowerCase().trim() === email
     );
 
-    if (!googleAccount) {
+    if (googleAccount) {
       googleAccount = {
-        name: 'Garima Sharma',
-        username: 'garima_google',
-        email: googleEmail,
+        ...googleAccount,
+        name,
+        picture: picture || googleAccount.picture,
+        provider: 'google'
+      };
+      const updatedAccounts = accounts.map((acc) =>
+        acc && (acc.email || '').toLowerCase().trim() === email ? googleAccount : acc
+      );
+      saveAccounts(updatedAccounts);
+    } else {
+      googleAccount = {
+        name,
+        username,
+        email,
+        picture,
         provider: 'google',
         createdAt: new Date().toISOString()
       };

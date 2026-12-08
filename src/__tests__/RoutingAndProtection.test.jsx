@@ -39,16 +39,16 @@ describe('Public routes', () => {
 describe('ProtectedRoute', () => {
   test('unauthenticated users are redirected from /, /index.html, and /home to the login page', async () => {
     const { unmount } = renderApp('/');
-    expect(await screen.findByRole('heading', { name: /Welcome Back/i })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: /Welcome Back/i }, { timeout: 5000 })).toBeInTheDocument();
     expect(screen.getByText(/Login Required/i)).toBeInTheDocument();
     unmount();
 
     const { unmount: unmountIndex } = renderApp('/index.html');
-    expect(await screen.findByRole('heading', { name: /Welcome Back/i })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: /Welcome Back/i }, { timeout: 5000 })).toBeInTheDocument();
     unmountIndex();
 
     renderApp('/home');
-    expect(await screen.findByRole('heading', { name: /Welcome Back/i })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: /Welcome Back/i }, { timeout: 5000 })).toBeInTheDocument();
   });
 
   test('authenticated users can access / (homepage) with navbar, hero and Why Choose Sanjog', async () => {

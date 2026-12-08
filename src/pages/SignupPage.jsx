@@ -4,7 +4,7 @@ import { useAuth } from '../hooks/useAuth.js';
 import { useToast } from '../hooks/useToast.js';
 import { validateEmailFormat, validatePasswordRequirements } from '../utils/validators.js';
 import { ASSETS } from '../utils/assets.js';
-import GoogleSignInModal from '../components/GoogleSignInModal.jsx';
+import GoogleSignInModal, { triggerGoogleOAuth } from '../components/GoogleSignInModal.jsx';
 
 function SignupPage() {
   const { activeUser, signup, loginWithGoogle, logout } = useAuth();
@@ -25,7 +25,6 @@ function SignupPage() {
   const [errors, setErrors] = useState({});
   const [banner, setBanner] = useState(null);
   const [isCreated, setIsCreated] = useState(false);
-  const [showGoogleModal, setShowGoogleModal] = useState(false);
 
   const nameRef = useRef(null);
   const emailRef = useRef(null);
@@ -34,17 +33,19 @@ function SignupPage() {
 
   const passwordRules = validatePasswordRequirements(password).rules;
 
-  const handleGoogleLogin = () => {
-    setShowGoogleModal(true);
-  };
-
   const handleGoogleSuccess = (googleProfile) => {
     const res = loginWithGoogle(googleProfile);
-    setShowGoogleModal(false);
     showToast(`Signed in with Google as ${res.account.name}!`, 'success');
     const targetPath = redirectTarget ? decodeURIComponent(redirectTarget) : '/';
     const safeTarget = targetPath.startsWith('/') ? targetPath : '/';
     navigate(safeTarget, { replace: true });
+  };
+
+  const handleGoogleLogin = () => {
+    triggerGoogleOAuth({
+      onSuccess: handleGoogleSuccess,
+      showToast
+    });
   };
 
   const handleSubmit = (e) => {
@@ -408,11 +409,7 @@ function SignupPage() {
           </div>
         </section>
       </div>
-      <GoogleSignInModal
-        isOpen={showGoogleModal}
-        onClose={() => setShowGoogleModal(false)}
-        onSuccess={handleGoogleSuccess}
-      />
+      <GoogleSignInModal />
     </div>
   );
 }

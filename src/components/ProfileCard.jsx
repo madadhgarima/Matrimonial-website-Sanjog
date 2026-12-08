@@ -20,7 +20,7 @@ function ProfileCard({
         <img src={imgSrc} alt={profile.name} className="profile-card-img" loading="lazy" />
         <div className="profile-card-badges">
           {isApi ? (
-            <span className="badge badge-premium">REST API Directory</span>
+            <span className="badge badge-premium">Community Member</span>
           ) : (
             <>
               <span className="badge badge-verified">✔ Verified</span>

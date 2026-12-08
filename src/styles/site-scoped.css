@@ -5,6 +5,11 @@
    without leaking into the homepage hero, navbar, login or welcome pages.
    ========================================================================== */
 
+.sanjog-inner-page {
+  background-color: #F8F3EC !important;
+  background-image: none !important;
+}
+
 .sanjog-inner-page .main-content {
   flex: 1;
   padding-top: 32px;

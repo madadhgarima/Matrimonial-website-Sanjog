@@ -32,10 +32,8 @@
 
 body {
   font-family: var(--font-body);
-  background-color: #FFFAF8;
-  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2080%2080'%20width%3D'80'%20height%3D'80'%20fill%3D'none'%3E%3Cg%20stroke%3D'%23D4A373'%20stroke-width%3D'1.2'%20opacity%3D'0.36'%3E%3Cpath%20d%3D'M40%200%20L80%2040%20L40%2080%20L0%2040%20Z'%20stroke-dasharray%3D'3%202'%20stroke-width%3D'1'%2F%3E%3Cpath%20d%3D'M0%200%20L80%2080%20M80%200%20L0%2080'%20stroke-width%3D'0.7'%20stroke%3D'%23E9D8C5'%2F%3E%3Ccircle%20cx%3D'40'%20cy%3D'40'%20r%3D'14'%20stroke-width%3D'1.1'%2F%3E%3Ccircle%20cx%3D'40'%20cy%3D'40'%20r%3D'5'%20fill%3D'%23D4A373'%20fill-opacity%3D'0.45'%2F%3E%3Cpath%20d%3D'M40%2022%20C43%2030%2043%2033%2040%2040%20C37%2033%2037%2030%2040%2022%20Z'%20fill%3D'%23D4A373'%20fill-opacity%3D'0.25'%2F%3E%3Cpath%20d%3D'M40%2058%20C43%2050%2043%2047%2040%2040%20C37%2047%2037%2050%2040%2058%20Z'%20fill%3D'%23D4A373'%20fill-opacity%3D'0.25'%2F%3E%3Cpath%20d%3D'M22%2040%20C30%2043%2033%2043%2040%2040%20C33%2037%2030%2037%2022%2040%20Z'%20fill%3D'%23D4A373'%20fill-opacity%3D'0.25'%2F%3E%3Cpath%20d%3D'M58%2040%20C50%2043%2047%2043%2040%2040%20C47%2037%2050%2037%2058%2040%20Z'%20fill%3D'%23D4A373'%20fill-opacity%3D'0.25'%2F%3E%3Ccircle%20cx%3D'27'%20cy%3D'27'%20r%3D'2.5'%20fill%3D'%23E9D8C5'%2F%3E%3Ccircle%20cx%3D'53'%20cy%3D'27'%20r%3D'2.5'%20fill%3D'%23E9D8C5'%2F%3E%3Ccircle%20cx%3D'27'%20cy%3D'53'%20r%3D'2.5'%20fill%3D'%23E9D8C5'%2F%3E%3Ccircle%20cx%3D'53'%20cy%3D'53'%20r%3D'2.5'%20fill%3D'%23E9D8C5'%2F%3E%3Cpath%20d%3D'M0%200%20C8%208%2012%2012%2020%2020%20M80%200%20C72%208%2068%2012%2060%2020%20M0%2080%20C8%2072%2012%2068%2020%2060%20M80%2080%20C72%2072%2068%2068%2060%2060'%20stroke-width%3D'0.9'%2F%3E%3Ccircle%20cx%3D'0'%20cy%3D'0'%20r%3D'6'%20stroke-width%3D'1'%2F%3E%3Ccircle%20cx%3D'80'%20cy%3D'0'%20r%3D'6'%20stroke-width%3D'1'%2F%3E%3Ccircle%20cx%3D'0'%20cy%3D'80'%20r%3D'6'%20stroke-width%3D'1'%2F%3E%3Ccircle%20cx%3D'80'%20cy%3D'80'%20r%3D'6'%20stroke-width%3D'1'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
-  background-repeat: repeat;
-  background-size: 80px 80px;
+  background-color: #F8F3EC !important;
+  background-image: none !important;
   color: var(--text-dark);
   line-height: 1.6;
   overflow-x: hidden;
@@ -455,7 +453,7 @@ body {
 }
 
 .section-light {
-  background-color: rgba(255, 250, 248, 0.88);
+  background-color: #F8F3EC;
   position: relative;
   border-top: 2px solid #D4A373;
   border-bottom: 2px solid #D4A373;

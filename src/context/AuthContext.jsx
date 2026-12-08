@@ -115,6 +115,29 @@ export function AuthProvider({ children }) {
     }
   }, [showToast]);
 
+  const loginWithGoogle = useCallback(() => {
+    const accounts = getAccounts();
+    const googleEmail = 'garima.google@sanjog.com';
+    let googleAccount = accounts.find(
+      (acc) => acc && (acc.email || '').toLowerCase().trim() === googleEmail
+    );
+
+    if (!googleAccount) {
+      googleAccount = {
+        name: 'Garima Sharma',
+        username: 'garima_google',
+        email: googleEmail,
+        provider: 'google',
+        createdAt: new Date().toISOString()
+      };
+      saveAccounts([...accounts, googleAccount]);
+    }
+
+    const sessionUser = setActiveSession(googleAccount, true);
+    setActiveUser(sessionUser);
+    return { ok: true, user: sessionUser, account: googleAccount };
+  }, []);
+
   const updateActiveUserName = useCallback((fullname) => {
     if (!fullname) return;
     setActiveUser((prev) => {
@@ -155,6 +178,7 @@ export function AuthProvider({ children }) {
         activeUser,
         isLoggedIn: Boolean(activeUser),
         login,
+        loginWithGoogle,
         signup,
         logout,
         updateActiveUserName

@@ -104,4 +104,31 @@ describe('AuthContext', () => {
     // Registered accounts are preserved after logout
     expect(JSON.parse(localStorage.getItem('sanjog_accounts')).length).toBeGreaterThan(0);
   });
+
+  test('loginWithGoogle signs in the demo Google account and persists session', () => {
+    const { result } = renderHook(() => useAuth(), { wrapper });
+
+    let res;
+    act(() => {
+      res = result.current.loginWithGoogle();
+    });
+
+    expect(res.ok).toBe(true);
+    expect(res.account).toMatchObject({
+      name: 'Garima Sharma',
+      username: 'garima_google',
+      email: 'garima.google@sanjog.com',
+      provider: 'google'
+    });
+    expect(result.current.isLoggedIn).toBe(true);
+    expect(result.current.activeUser).toMatchObject({
+      name: 'Garima Sharma',
+      email: 'garima.google@sanjog.com'
+    });
+
+    const accounts = JSON.parse(localStorage.getItem('sanjog_accounts'));
+    expect(accounts.some((a) => a.email === 'garima.google@sanjog.com' && a.provider === 'google')).toBe(true);
+    expect(JSON.parse(sessionStorage.getItem('sanjog_active_user')).email).toBe('garima.google@sanjog.com');
+    expect(localStorage.getItem('sanjog_remembered_user')).not.toBeNull();
+  });
 });

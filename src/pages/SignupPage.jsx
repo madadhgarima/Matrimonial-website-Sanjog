@@ -1,14 +1,16 @@
 import React, { useState, useRef } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth.js';
 import { useToast } from '../hooks/useToast.js';
 import { validateEmailFormat, validatePasswordRequirements } from '../utils/validators.js';
 import { ASSETS } from '../utils/assets.js';
 
 function SignupPage() {
-  const { activeUser, signup, logout } = useAuth();
+  const { activeUser, signup, loginWithGoogle, logout } = useAuth();
   const { showToast } = useToast();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const redirectTarget = searchParams.get('redirect');
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -29,6 +31,14 @@ function SignupPage() {
   const confirmRef = useRef(null);
 
   const passwordRules = validatePasswordRequirements(password).rules;
+
+  const handleGoogleLogin = () => {
+    loginWithGoogle();
+    showToast('Signed in with Google as Garima Sharma!', 'success');
+    const targetPath = redirectTarget ? decodeURIComponent(redirectTarget) : '/find-matches';
+    const safeTarget = targetPath.startsWith('/') ? targetPath : '/find-matches';
+    navigate(safeTarget, { replace: true });
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -371,14 +381,14 @@ function SignupPage() {
                 <span>OR</span>
               </div>
 
-              <Link to="/" className="btn-google" style={{ textDecoration: 'none' }}>
+              <button type="button" className="btn-google" onClick={handleGoogleLogin}>
                 <img
                   src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg"
                   alt="Google Logo"
                   className="google-icon"
                 />
                 <span>Sign up with Google</span>
-              </Link>
+              </button>
 
               <p className="signup-text">
                 Already have an account? <Link to="/login" id="link-to-login">Login</Link>

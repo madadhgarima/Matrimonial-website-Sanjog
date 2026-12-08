@@ -6,7 +6,7 @@ import { validatePasswordRequirements } from '../utils/validators.js';
 import { ASSETS } from '../utils/assets.js';
 
 function LoginPage() {
-  const { activeUser, login, logout } = useAuth();
+  const { activeUser, login, loginWithGoogle, logout } = useAuth();
   const { showToast } = useToast();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -80,6 +80,14 @@ function LoginPage() {
       showToast('Enter your email address above to receive reset instructions.', 'info');
       emailRef.current?.focus();
     }
+  };
+
+  const handleGoogleLogin = () => {
+    loginWithGoogle();
+    showToast('Signed in with Google as Garima Sharma!', 'success');
+    const targetPath = redirectTarget ? decodeURIComponent(redirectTarget) : '/find-matches';
+    const safeTarget = targetPath.startsWith('/') ? targetPath : '/find-matches';
+    navigate(safeTarget, { replace: true });
   };
 
   const handleSubmit = (e) => {
@@ -346,14 +354,14 @@ function LoginPage() {
                 <span>OR</span>
               </div>
 
-              <Link to="/" className="btn-google" style={{ textDecoration: 'none' }}>
+              <button type="button" className="btn-google" onClick={handleGoogleLogin}>
                 <img
                   src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg"
                   alt="Google Logo"
                   className="google-icon"
                 />
                 <span>Continue with Google</span>
-              </Link>
+              </button>
 
               <p className="signup-text">
                 Don&apos;t have an account? <Link to="/signup">Create Account</Link>

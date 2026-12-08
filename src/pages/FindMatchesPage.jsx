@@ -232,9 +232,16 @@ function FindMatchesPage() {
           matching your criteria
         </p>
         <span style={{ fontSize: '13px', color: 'var(--primary)', fontWeight: 600 }}>
-          {firstName
-            ? `Personalized for ${firstName} • Matches & Preferences`
-            : 'Sorted by: Relevance & Mutual Preferences'}
+          {(() => {
+            const sortLabels = {
+              relevance: 'Sorted by: Relevance & Mutual Preferences',
+              'age-asc': 'Sorted by: Age: Youngest First',
+              'age-desc': 'Sorted by: Age: Oldest First',
+              'name-asc': 'Sorted by: Name: A to Z'
+            };
+            const sortText = sortLabels[sortBy] || sortLabels.relevance;
+            return firstName ? `Personalized for ${firstName} • ${sortText}` : sortText;
+          })()}
         </span>
       </div>
 

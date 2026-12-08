@@ -177,9 +177,20 @@
   border: 1.5px solid #D4A373 !important;
   border-radius: var(--radius-md);
   padding: 22px 26px;
-  margin-bottom: 32px;
+  margin-bottom: 24px;
   box-shadow: 0 6px 24px rgba(212, 163, 115, 0.14), 0 2px 8px rgba(141, 63, 80, 0.05);
   position: relative;
+}
+
+.sanjog-inner-page .filter-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 16px;
+  align-items: flex-end;
+}
+
+.sanjog-inner-page #f-sort {
+  min-width: 185px;
 }
 
 .filter-bar::before,

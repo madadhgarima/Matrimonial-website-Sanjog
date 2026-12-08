@@ -13,9 +13,13 @@
 
 .filter-form {
   display: grid;
-  grid-template-columns: repeat(4, 1fr) 140px;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
   gap: 16px;
   align-items: flex-end;
+}
+
+#f-sort {
+  min-width: 185px;
 }
 
 .form-group {

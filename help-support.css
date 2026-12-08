@@ -1,0 +1,116 @@
+/* ==========================================================================
+   SANJOG MATRIMONIAL - HELP & SUPPORT STYLESHEET (help-support.css)
+   Combines About Sanjog and Support/Contact with existing site aesthetics
+   ========================================================================== */
+
+/* 1. Contact & Inquiry 2-Column Grid */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-bottom: 50px;
+}
+
+.contact-card {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+.contact-card:hover {
+  transform: translateY(-3px);
+  border-color: #8D3F50;
+  box-shadow: 0 0 0 2.5px #8D3F50, 0 0 18px rgba(141, 63, 80, 0.45), 0 0 32px rgba(141, 63, 80, 0.22), 0 10px 24px rgba(59, 41, 44, 0.14);
+}
+
+/* 2. Story & Pillar Cards */
+.story-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 36px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 40px;
+  line-height: 1.8;
+  transition: var(--transition);
+}
+
+.story-card:hover {
+  transform: translateY(-3px);
+  border-color: #8D3F50;
+  box-shadow: 0 0 0 2.5px #8D3F50, 0 0 18px rgba(141, 63, 80, 0.45), 0 0 32px rgba(141, 63, 80, 0.22), 0 10px 24px rgba(59, 41, 44, 0.14);
+}
+
+.pillar-card {
+  background: #ffffff;
+  padding: 26px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  text-align: center;
+  transition: var(--transition);
+}
+
+.pillar-card:hover {
+  transform: translateY(-4px);
+  border-color: #8D3F50;
+  box-shadow: 0 0 0 2.5px #8D3F50, 0 0 18px rgba(141, 63, 80, 0.45), 0 0 32px rgba(141, 63, 80, 0.22), 0 10px 24px rgba(59, 41, 44, 0.14);
+}
+
+/* 3. Pure HTML5 Collapsible FAQ (<details> & <summary>) */
+.faq-item {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  margin-bottom: 12px;
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+.faq-item:hover {
+  border-color: #8D3F50;
+  box-shadow: 0 0 0 2px #8D3F50, 0 0 14px rgba(141, 63, 80, 0.40), 0 0 28px rgba(141, 63, 80, 0.18), 0 6px 16px rgba(59, 41, 44, 0.10);
+}
+
+.faq-summary {
+  padding: 16px 20px;
+  font-weight: 600;
+  color: var(--text-dark);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+}
+
+.faq-summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-summary::after {
+  content: '+';
+  font-size: 1.3rem;
+  color: var(--primary);
+  transition: transform 0.2s ease;
+}
+
+details[open] .faq-summary::after {
+  content: '−';
+}
+
+.faq-content {
+  padding: 0 20px 16px 20px;
+  font-size: 13.5px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* 4. Responsive Breakpoints */
+@media (max-width: 900px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}

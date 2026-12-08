@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 /**
  * Hero Component
@@ -12,7 +13,7 @@ function Hero() {
       <div className="container">
         <div className="hero-content">
           <div className="hero-badge">
-            <span>✨</span> India's Most Trusted Matrimonial Network
+            <span>✨</span> India&apos;s Most Trusted Matrimonial Network
           </div>
 
           <h1 className="hero-title">Meet. Connect. Find Your Sanjog.</h1>
@@ -29,11 +30,11 @@ function Hero() {
               flexWrap: 'wrap'
             }}
           >
-            <a href="register.html" className="btn btn-primary btn-lg">
+            <Link to="/register" className="btn btn-primary btn-lg">
               Create Profile
-            </a>
-            <a
-              href="find-matches.html"
+            </Link>
+            <Link
+              to="/find-matches"
               className="btn btn-white btn-lg"
               style={{
                 background: 'rgba(255,255,255,0.95)',
@@ -41,7 +42,7 @@ function Hero() {
               }}
             >
               Explore Matches
-            </a>
+            </Link>
           </div>
         </div>
       </div>

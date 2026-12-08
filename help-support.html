@@ -3,17 +3,14 @@
 
 <head>
   <!-- ==========================================================================
-       SANJOG MATRIMONIAL - CONTACT & SUPPORT HELPDESK (contact.html)
-       Subject: Web Technologies (CSE 3rd Semester College Project - 25CSE0101)
+       SANJOG MATRIMONIAL - HELP & SUPPORT (help-support.html)
        Brand: Sanjog Matrimonial (Tagline: "Choose Your Forever")
-       Tech Stack: Pure HTML5 & CSS3 (Strictly ZERO JavaScript)
-       
-       Page Purpose:
-       Provides contact options, campus helpdesk locations, customer service numbers, and an interactive FAQ accordion.
+       Unified Help & Support page combining About Sanjog, our core pillars,
+       counselor inquiry form, campus & corporate offices, and FAQ support.
        ========================================================================== -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact Us &amp; Support - Sanjog Matrimonial</title>
+  <title>Help &amp; Support | Sanjog Matrimonial</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,56 +19,13 @@
     rel="stylesheet">
 
   <link rel="stylesheet" href="site.css">
-  <style>
-    /* Pure CSS Details / Summary FAQ Accordion */
-    .faq-item {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      margin-bottom: 12px;
-      overflow: hidden;
-    }
-
-    .faq-summary {
-      padding: 16px 20px;
-      font-weight: 600;
-      color: var(--text-dark);
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      user-select: none;
-    }
-
-    .faq-summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .faq-summary::after {
-      content: '+';
-      font-size: 1.3rem;
-      color: var(--primary);
-      transition: transform 0.2s ease;
-    }
-
-    details[open] .faq-summary::after {
-      content: '−';
-    }
-
-    .faq-content {
-      padding: 0 20px 16px 20px;
-      font-size: 13.5px;
-      color: var(--text-muted);
-      line-height: 1.6;
-    }
-  </style>
+  <link rel="stylesheet" href="help-support.css">
 </head>
 
 <body>
 
   <!-- ==========================================================
-       HEADER & NAVIGATION BAR (Pure CSS Responsive Mobile Menu - Zero JS)
+       HEADER & NAVIGATION BAR
        ========================================================== -->
   <header class="navbar">
     <div class="container nav-container">
@@ -85,13 +39,13 @@
         </div>
       </a>
 
-      <!-- Pure CSS Mobile Hamburger Checkbox Toggle (Zero JavaScript) -->
+      <!-- Mobile Hamburger Checkbox Toggle -->
       <input type="checkbox" id="nav-toggle" class="nav-toggle">
       <label for="nav-toggle" class="nav-toggle-label" aria-label="Toggle Navigation">
         <span></span>
       </label>
 
-      <!-- Main Navigation Links (All Non-Working) -->
+      <!-- Main Navigation Links -->
       <nav class="nav-menu">
         <a href="index.html" class="nav-link">Home</a>
         <a href="find-matches.html" class="nav-link">Find Matches</a>
@@ -100,8 +54,7 @@
         <a href="messages.html" class="nav-link">Messages</a>
         <a href="notifications.html" class="nav-link">Notifications</a>
         <a href="my-profile.html" class="nav-link">Profile</a>
-        <a href="about.html" class="nav-link">About</a>
-        <a href="contact.html" class="nav-link active">Contact</a>
+        <a href="help-support.html" class="nav-link active">Help &amp; Support</a>
       </nav>
 
       <!-- Desktop Action Buttons -->
@@ -113,24 +66,97 @@
     </div>
   </header>
 
+  <!-- ==========================================================
+       MAIN CONTENT: HELP & SUPPORT UNIFIED PAGE
+       ========================================================== -->
   <main class="main-content container">
 
-    <div style="text-align: center; max-width: 680px; margin: 0 auto 40px auto;">
-      <h1 style="font-family: var(--font-heading); font-size: 2.3rem; color: var(--text-dark); margin-bottom: 8px;">
-        Get in Touch with Sanjog
+    <!-- Hero / Intro Header -->
+    <div class="support-intro-card" style="text-align: center; margin-bottom: 40px; background: rgba(255, 255, 255, 0.94); border: 1.5px solid #D4A373; border-radius: var(--radius-lg); padding: 36px 32px; box-shadow: 0 6px 24px rgba(212, 163, 115, 0.12);">
+      <span
+        style="color: var(--primary); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Sanjog
+        Help &amp; Support</span>
+      <h1 style="font-family: var(--font-heading); font-size: 2.6rem; color: var(--text-dark); margin: 8px 0 16px 0;">
+        Meet. Connect. Find Your Sanjog.
       </h1>
+      <div class="wedding-divider"></div>
+      <p style="font-size: 1.1rem; color: var(--text-muted); line-height: 1.7; max-width: 760px; margin: 0 auto;">
+        Founded on the timeless principle that marriage is not merely the union of two individuals, but the sacred
+        blending of two families, values, and traditions. We are here to support every step of your matrimonial journey.
+      </p>
+    </div>
+
+    <!-- Section 1: The Sanjog Story Card -->
+    <article class="story-card">
+      <h2 style="font-family: var(--font-heading); font-size: 1.6rem; color: var(--primary); margin-bottom: 16px;">
+        The Sanjog Story
+      </h2>
+      <p style="color: var(--text-dark); margin-bottom: 16px;">
+        In a digital era crowded with casual dating apps and superficial swipe mechanisms, <strong>Sanjog
+          Matrimonial</strong> was crafted to provide an oasis of authenticity, trust, and reverence for traditional
+        Indian matchmaking.
+      </p>
+      <p style="color: var(--text-dark); margin-bottom: 16px;">
+        We believe that finding a life companion requires understanding core personal values, lifestyle habits,
+        intellectual wavelength, family heritage, and shared life goals. Sanjog combines manual verification and
+        compatibility principles to help families connect with dignity and confidence.
+      </p>
+      <blockquote
+        style="border-left: 4px solid var(--primary); padding-left: 20px; font-style: italic; color: var(--primary-dark); font-family: var(--font-brand); font-size: 1.25rem; margin: 24px 0;">
+        "Where meaningful connections turn into beautiful beginnings. Where hearts unite and families celebrate eternal
+        beginnings."
+      </blockquote>
+    </article>
+
+    <!-- Section 2: Our Core Pillars -->
+    <div style="margin-bottom: 40px;">
+      <h3
+        style="font-family: var(--font-heading); font-size: 1.8rem; color: var(--text-dark); text-align: center; margin-bottom: 24px;">
+        Our Core Pillars
+      </h3>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px;">
+        <div class="pillar-card">
+          <div style="font-size: 2.2rem; margin-bottom: 12px;">🛡️</div>
+          <h4 style="font-family: var(--font-heading); font-size: 1.2rem; margin-bottom: 8px;">100% Manually Verified
+          </h4>
+          <p style="font-size: 13.5px; color: var(--text-muted);">Strict government ID check and phone authentication
+            before profiles can initiate contact.</p>
+        </div>
+
+        <div class="pillar-card">
+          <div style="font-size: 2.2rem; margin-bottom: 12px;">🔒</div>
+          <h4 style="font-family: var(--font-heading); font-size: 1.2rem; margin-bottom: 8px;">Strict Privacy Control
+          </h4>
+          <p style="font-size: 13.5px; color: var(--text-muted);">Granular photo blurring and contact reveal preferences
+            protect candidate dignity.</p>
+        </div>
+
+        <div class="pillar-card">
+          <div style="font-size: 2.2rem; margin-bottom: 12px;">🕉️</div>
+          <h4 style="font-family: var(--font-heading); font-size: 1.2rem; margin-bottom: 8px;">Cultural &amp;
+            Compatibility Match</h4>
+          <p style="font-size: 13.5px; color: var(--text-muted);">Traditional values alignment paired with career,
+            education, and lifestyle synergy.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 3: Contact & Counselor Support (2-Column Grid) -->
+    <div style="text-align: center; max-width: 680px; margin: 0 auto 30px auto;">
+      <h2 style="font-family: var(--font-heading); font-size: 2rem; color: var(--text-dark); margin-bottom: 8px;">
+        Get in Touch &amp; Counselor Assistance
+      </h2>
       <p style="font-size: 15px; color: var(--text-muted);">
-        Have questions about matchmaking, profile verification, or compatibility? Our counselors are here to help your
+        Have questions about matchmaking, profile verification, or reporting an issue? Our counselors are here to help your
         family.
       </p>
     </div>
 
-    <!-- Contact 2-Column Grid -->
-    <div class="contact-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-bottom: 50px;">
+    <div class="contact-grid">
 
-      <!-- Contact Form (Pure HTML - Zero JS) -->
-      <div
-        style="background: #fff; padding: 30px; border-radius: var(--radius-lg); border: 1px solid var(--border); box-shadow: var(--shadow-sm);">
+      <!-- Left Column: Send an Inquiry Form -->
+      <div class="contact-card">
         <h3 style="font-family: var(--font-heading); font-size: 1.5rem; color: var(--text-dark); margin-bottom: 12px;">
           Send an Inquiry</h3>
         <p style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 24px;">Our matchmaking counselors respond
@@ -157,21 +183,21 @@
               <option value="compatibility">Compatibility &amp; Preference Matching</option>
               <option value="counselor">Dedicated Matchmaker Consultation</option>
               <option value="technical">Technical Account Support</option>
+              <option value="report">Report an Issue / Safety Concern</option>
             </select>
           </div>
           <div class="form-group" style="margin-bottom: 20px;">
             <label class="form-label" for="c-message">Your Message / Query</label>
             <textarea id="c-message" name="message" class="form-input" rows="4"
-              placeholder="Describe your requirement or questions..." required></textarea>
+              placeholder="Describe your requirement, issue, or question in detail..." required></textarea>
           </div>
           <button type="submit" id="contact-submit-btn" class="btn btn-primary btn-block btn-lg">Submit Inquiry</button>
         </form>
       </div>
 
-      <!-- Campus & Corporate Offices Details -->
+      <!-- Right Column: Campus & Corporate Offices + Reporting & Trust Details -->
       <div style="display: flex; flex-direction: column; gap: 24px;">
-        <div
-          style="background: #fff; padding: 26px; border-radius: var(--radius-lg); border: 1px solid var(--border); box-shadow: var(--shadow-sm);">
+        <div class="contact-card" style="padding: 26px;">
           <h3
             style="font-family: var(--font-heading); font-size: 1.35rem; color: var(--text-dark); margin-bottom: 16px;">
             Campus &amp; Corporate Offices</h3>
@@ -197,21 +223,22 @@
           </div>
         </div>
 
-        <div
-          style="background: var(--bg-cream); padding: 24px; border-radius: var(--radius-lg); border: 1px solid var(--border);">
-          <h4 style="font-size: 15px; color: var(--primary); margin-bottom: 8px;">Academic Evaluation Note</h4>
-          <p style="font-size: 13px; color: var(--text-dark); line-height: 1.5;">
-            This project was engineered for <strong>Chitkara University CSE 3rd Semester Web Technologies
-              (25CSE0101)</strong>. Built with 100% semantic HTML5 and responsive CSS3 without third-party frameworks or
-            JavaScript.
+        <!-- Safety, Trust & Reporting Issues Note -->
+        <div class="contact-card" style="background: var(--bg-cream); padding: 24px;">
+          <h4 style="font-size: 15px; color: var(--primary); margin-bottom: 8px;">Safety, Trust &amp; Reporting Issues</h4>
+          <p style="font-size: 13px; color: var(--text-dark); line-height: 1.6; margin-bottom: 10px;">
+            We maintain strict family values and zero tolerance for fake profiles or inappropriate conduct. If you encounter an unverified member, suspicious communication, or a technical glitch, please submit an inquiry or email our grievance desk directly at <strong>support@sanjog.in</strong>.
+          </p>
+          <p style="font-size: 12.5px; color: var(--text-muted); line-height: 1.5; margin: 0;">
+            All reports are investigated confidentially by our compliance team within 24 hours.
           </p>
         </div>
       </div>
 
     </div>
 
-    <!-- Frequently Asked Questions (Pure CSS Details/Summary) -->
-    <section id="faq" style="max-width: 800px; margin: 0 auto;">
+    <!-- Section 4: Frequently Asked Questions (Pure CSS Details/Summary) -->
+    <section id="faq" style="max-width: 800px; margin: 0 auto 50px auto;">
       <h3
         style="font-family: var(--font-heading); font-size: 1.8rem; color: var(--text-dark); text-align: center; margin-bottom: 24px;">
         Frequently Asked Questions
@@ -253,6 +280,7 @@
     </section>
 
   </main>
+
   <!-- Sanjog Matrimonial Modular Scripts -->
   <script src="js/storage.js"></script>
   <script src="js/validation.js"></script>
@@ -268,3 +296,4 @@
 </body>
 
 </html>
+

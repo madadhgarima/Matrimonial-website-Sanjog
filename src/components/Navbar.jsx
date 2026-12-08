@@ -1,4 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { useAuth } from '../hooks/useAuth.js';
+import logoImg from '../../loginimages/logo.jpeg';
 
 /**
  * Navbar Component
@@ -6,35 +9,22 @@ import React, { useState, useEffect } from 'react';
  * mobile menu toggle, and dynamic login / user profile action buttons.
  */
 function Navbar() {
-  const [activeUser, setActiveUser] = useState(null);
+  const { activeUser, logout } = useAuth();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
 
-  useEffect(() => {
-    // Check if a user is currently logged in via existing authentication system
-    if (typeof window !== 'undefined' && typeof window.getActiveUser === 'function') {
-      setActiveUser(window.getActiveUser());
-    } else {
-      try {
-        const stored = localStorage.getItem('sanjog_active_user') || sessionStorage.getItem('sanjog_session_user');
-        if (stored) {
-          setActiveUser(JSON.parse(stored));
-        }
-      } catch (err) {
-        console.error('Error reading user session:', err);
-      }
-    }
-  }, []);
+  const isHomeRoute = location.pathname === '/' || location.pathname === '/index.html';
+  const isProfileRoute =
+    location.pathname === '/my-profile' || location.pathname.startsWith('/profile');
+  const isFavoritesRoute =
+    location.pathname === '/favorites' || location.pathname === '/shortlisted';
 
   const handleLogout = (e) => {
     if (e) e.preventDefault();
-    if (typeof window !== 'undefined' && typeof window.logoutUser === 'function') {
-      window.logoutUser();
-    } else {
-      localStorage.removeItem('sanjog_active_user');
-      sessionStorage.removeItem('sanjog_session_user');
-      window.location.reload();
-    }
-    setActiveUser(null);
+    setIsMenuOpen(false);
+    logout();
+    navigate('/login?msg=logged_out');
   };
 
   const firstName = activeUser?.name ? activeUser.name.split(' ')[0] : 'My Profile';
@@ -43,15 +33,20 @@ function Navbar() {
     <header className="navbar">
       <div className="container nav-container">
         {/* Sanjog Brand Identity (Logo Image + Romantic Serif Font) */}
-        <a href="index.html" className="brand-logo" aria-label="Sanjog Matrimonial Homepage">
-          <img src="loginimages/logo.jpeg" alt="Sanjog Logo" className="brand-logo-img" />
+        <Link
+          to="/"
+          className="brand-logo"
+          aria-label="Sanjog Matrimonial Homepage"
+          onClick={() => setIsMenuOpen(false)}
+        >
+          <img src={logoImg} alt="Sanjog Logo" className="brand-logo-img" />
           <div className="logo-text">
             <span className="logo-main">Sanjog</span>
             <span className="logo-tagline">Choose Your Forever</span>
           </div>
-        </a>
+        </Link>
 
-        {/* Pure CSS Mobile Hamburger Checkbox Toggle (Zero JavaScript) */}
+        {/* Pure CSS Mobile Hamburger Checkbox Toggle */}
         <input
           type="checkbox"
           id="nav-toggle"
@@ -63,34 +58,83 @@ function Navbar() {
           <span></span>
         </label>
 
-        {/* Main Navigation Links (Clickable Working Tabs) */}
-        <nav className="nav-menu">
-          <a href="index.html" className="nav-link active" onClick={() => setIsMenuOpen(false)}>Home</a>
-          <a href="find-matches.html" className="nav-link" onClick={() => setIsMenuOpen(false)}>Find Matches</a>
-          <a href="my-matches.html" className="nav-link" onClick={() => setIsMenuOpen(false)}>My Matches</a>
-          <a href="shortlisted.html" className="nav-link" onClick={() => setIsMenuOpen(false)}>Favorites</a>
-          <a href="messages.html" className="nav-link" onClick={() => setIsMenuOpen(false)}>Messages</a>
-          <a href="notifications.html" className="nav-link" onClick={() => setIsMenuOpen(false)}>Notifications</a>
-          <a href="my-profile.html" className="nav-link" onClick={() => setIsMenuOpen(false)}>Profile</a>
-          <a href="about.html" className="nav-link" onClick={() => setIsMenuOpen(false)}>About</a>
-          <a href="contact.html" className="nav-link" onClick={() => setIsMenuOpen(false)}>Contact</a>
+        {/* Main Navigation Links */}
+        <nav className="nav-menu" aria-label="Primary Navigation">
+          <NavLink
+            to="/"
+            end
+            className={({ isActive }) => `nav-link${isActive || isHomeRoute ? ' active' : ''}`}
+            onClick={() => setIsMenuOpen(false)}
+          >
+            Home
+          </NavLink>
+          <NavLink
+            to="/find-matches"
+            className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
+            onClick={() => setIsMenuOpen(false)}
+          >
+            Find Matches
+          </NavLink>
+          <NavLink
+            to="/my-matches"
+            className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
+            onClick={() => setIsMenuOpen(false)}
+          >
+            My Matches
+          </NavLink>
+          <NavLink
+            to="/shortlisted"
+            className={({ isActive }) => `nav-link${isActive || isFavoritesRoute ? ' active' : ''}`}
+            onClick={() => setIsMenuOpen(false)}
+          >
+            Favorites
+          </NavLink>
+          <NavLink
+            to="/messages"
+            className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
+            onClick={() => setIsMenuOpen(false)}
+          >
+            Messages
+          </NavLink>
+          <NavLink
+            to="/notifications"
+            className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
+            onClick={() => setIsMenuOpen(false)}
+          >
+            Notifications
+          </NavLink>
+          <NavLink
+            to="/my-profile"
+            className={({ isActive }) => `nav-link${isActive || isProfileRoute ? ' active' : ''}`}
+            onClick={() => setIsMenuOpen(false)}
+          >
+            Profile
+          </NavLink>
+          <NavLink
+            to="/help-support"
+            className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
+            onClick={() => setIsMenuOpen(false)}
+          >
+            Help &amp; Support
+          </NavLink>
         </nav>
 
         {/* Desktop Action Buttons */}
         <div className="nav-actions">
           {activeUser ? (
             <>
-              <a
-                href="my-profile.html"
+              <Link
+                to="/my-profile"
                 className="btn btn-outline btn-sm nav-user-btn"
                 style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
                 title={`Signed in as ${activeUser.name} (${activeUser.email || ''})`}
+                onClick={() => setIsMenuOpen(false)}
               >
                 <span>👤</span>
                 <span style={{ maxWidth: '110px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                   {firstName}
                 </span>
-              </a>
+              </Link>
               <button
                 type="button"
                 className="btn btn-primary btn-sm nav-logout-btn"
@@ -102,8 +146,12 @@ function Navbar() {
             </>
           ) : (
             <>
-              <a href="login.html" className="btn btn-outline btn-sm">Login</a>
-              <a href="signup.html" className="btn btn-primary btn-sm">Register</a>
+              <Link to="/login" className="btn btn-outline btn-sm" onClick={() => setIsMenuOpen(false)}>
+                Login
+              </Link>
+              <Link to="/signup" className="btn btn-primary btn-sm" onClick={() => setIsMenuOpen(false)}>
+                Register
+              </Link>
             </>
           )}
         </div>

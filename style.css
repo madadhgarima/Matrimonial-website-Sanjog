@@ -930,8 +930,8 @@ button {
 
 .profile-card:hover {
     transform: translateY(-8px);
-    box-shadow: var(--shadow-hover);
-    border-color: var(--border-maroon-soft);
+    border-color: #8D3F50;
+    box-shadow: 0 0 0 2.5px #8D3F50, 0 0 18px rgba(141, 63, 80, 0.45), 0 0 32px rgba(141, 63, 80, 0.22), 0 12px 28px rgba(59, 41, 44, 0.14);
 }
 
 .profile-media {
@@ -1112,8 +1112,8 @@ button {
 
 .step-card:hover {
     transform: translateY(-6px);
-    box-shadow: var(--shadow-hover);
-    border-color: var(--border-maroon-soft);
+    border-color: #8D3F50;
+    box-shadow: 0 0 0 2.5px #8D3F50, 0 0 18px rgba(141, 63, 80, 0.45), 0 0 32px rgba(141, 63, 80, 0.22), 0 10px 24px rgba(59, 41, 44, 0.14);
 }
 
 .step-badge {
@@ -1191,8 +1191,8 @@ button {
 .feature-card:hover {
     transform: translateY(-6px);
     background-color: #FFFFFF;
-    box-shadow: var(--shadow-hover);
-    border-color: var(--color-maroon-primary);
+    border-color: #8D3F50;
+    box-shadow: 0 0 0 2.5px #8D3F50, 0 0 18px rgba(141, 63, 80, 0.45), 0 0 32px rgba(141, 63, 80, 0.22), 0 10px 24px rgba(59, 41, 44, 0.14);
 }
 
 .feature-icon-circle {
@@ -1259,8 +1259,8 @@ button {
 
 .story-card:hover {
     transform: translateY(-8px);
-    box-shadow: var(--shadow-hover);
-    border-color: var(--border-maroon-soft);
+    border-color: #8D3F50;
+    box-shadow: 0 0 0 2.5px #8D3F50, 0 0 18px rgba(141, 63, 80, 0.45), 0 0 32px rgba(141, 63, 80, 0.22), 0 12px 28px rgba(59, 41, 44, 0.14);
 }
 
 .story-image-wrap {

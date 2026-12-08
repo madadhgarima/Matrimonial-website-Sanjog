@@ -65,8 +65,7 @@
         else if (text.includes('message')) link.setAttribute('href', 'messages.html');
         else if (text.includes('notification')) link.setAttribute('href', 'notifications.html');
         else if (text.includes('profile')) link.setAttribute('href', 'my-profile.html');
-        else if (text.includes('about')) link.setAttribute('href', 'about.html');
-        else if (text.includes('contact')) link.setAttribute('href', 'contact.html');
+        else if (text.includes('help') || text.includes('support') || text.includes('about') || text.includes('contact')) link.setAttribute('href', 'help-support.html');
       }
 
       // Mark active link

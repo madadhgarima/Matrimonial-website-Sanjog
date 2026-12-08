@@ -35,8 +35,8 @@ function SignupPage() {
   const handleGoogleLogin = () => {
     loginWithGoogle();
     showToast('Signed in with Google as Garima Sharma!', 'success');
-    const targetPath = redirectTarget ? decodeURIComponent(redirectTarget) : '/find-matches';
-    const safeTarget = targetPath.startsWith('/') ? targetPath : '/find-matches';
+    const targetPath = redirectTarget ? decodeURIComponent(redirectTarget) : '/';
+    const safeTarget = targetPath.startsWith('/') ? targetPath : '/';
     navigate(safeTarget, { replace: true });
   };
 

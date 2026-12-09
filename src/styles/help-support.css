@@ -12,7 +12,7 @@
 }
 
 .contact-card {
-  background: #ffffff;
+  background: var(--surface);
   padding: 30px;
   border-radius: var(--radius-lg);
   border: 1px solid var(--border);
@@ -28,7 +28,7 @@
 
 /* 2. Story & Pillar Cards */
 .story-card {
-  background: #ffffff;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 36px;
@@ -45,7 +45,7 @@
 }
 
 .pillar-card {
-  background: #ffffff;
+  background: var(--surface);
   padding: 26px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
@@ -61,7 +61,7 @@
 
 /* 3. Pure HTML5 Collapsible FAQ (<details> & <summary>) */
 .faq-item {
-  background: #ffffff;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   margin-bottom: 12px;

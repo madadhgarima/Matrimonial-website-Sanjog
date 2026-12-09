@@ -62,10 +62,11 @@ function MyMatchesPage() {
                   src={resolveAssetPath(profile.image)}
                   alt={profile.name}
                   style={{
-                    width: '140px',
-                    height: '140px',
+                    width: 'clamp(96px, 12vw, 132px)',
+                    height: 'clamp(96px, 12vw, 132px)',
                     borderRadius: '50%',
                     objectFit: 'cover',
+                    objectPosition: '50% 15%',
                     border: '3px solid var(--primary)',
                     boxShadow: '0 4px 12px rgba(141,63,80,0.15)'
                   }}
@@ -126,14 +127,16 @@ function MyMatchesPage() {
 
                 <div
                   style={{
-                    background: 'var(--bg-cream)',
+                    background: 'var(--bg-subtle)',
+                    border: '1px solid var(--border)',
+                    color: 'var(--text-body)',
                     padding: '12px 16px',
                     borderRadius: 'var(--radius-md)',
                     fontSize: '13px',
                     marginBottom: '16px'
                   }}
                 >
-                  <strong>Compatibility Breakdown:</strong> {breakdown}
+                  <strong style={{ color: 'var(--text-dark)' }}>Compatibility Breakdown:</strong> {breakdown}
                 </div>
 
                 <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>

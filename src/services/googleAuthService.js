@@ -123,7 +123,3 @@ export function triggerGoogleOAuth({ onSuccess, showToast }) {
     }
   }, 100);
 }
-
-export default function GoogleSignInModal() {
-  return null;
-}

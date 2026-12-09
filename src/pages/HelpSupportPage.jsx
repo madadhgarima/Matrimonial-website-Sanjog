@@ -69,7 +69,7 @@ function HelpSupportPage() {
         style={{
           textAlign: 'center',
           marginBottom: '40px',
-          background: 'rgba(255, 255, 255, 0.94)',
+          background: 'var(--surface)',
           border: '1.5px solid #D4A373',
           borderRadius: 'var(--radius-lg)',
           padding: '36px 32px',
@@ -200,9 +200,9 @@ function HelpSupportPage() {
                   fontSize: '14px',
                   marginBottom: '16px',
                   fontWeight: 500,
-                  background: statusFeedback.isSuccess ? '#E8F5E9' : '#FFEBEE',
-                  color: statusFeedback.isSuccess ? '#2E7D32' : '#C62828',
-                  border: statusFeedback.isSuccess ? '1px solid #A5D6A7' : '1px solid #FFCDD2'
+                  background: statusFeedback.isSuccess ? 'var(--success-bg)' : 'var(--primary-tint)',
+                  color: statusFeedback.isSuccess ? 'var(--success)' : '#E57373',
+                  border: statusFeedback.isSuccess ? '1px solid var(--success)' : '1px solid rgba(229, 115, 115, 0.45)',
                 }}
               >
                 {statusFeedback.isSuccess ? '✔ ' : '⚠️ '}

@@ -31,7 +31,7 @@ function FavoritesPage() {
               gridColumn: '1 / -1',
               textAlign: 'center',
               padding: '60px 20px',
-              background: '#fff',
+              background: 'var(--surface)',
               border: '1px solid var(--border)',
               borderRadius: 'var(--radius-lg)',
               boxShadow: 'var(--shadow-sm)'

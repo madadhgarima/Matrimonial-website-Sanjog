@@ -1,14 +1,16 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth.js';
 import { useToast } from '../hooks/useToast.js';
+import { useGoogleAuth } from '../hooks/useGoogleAuth.js';
 import { validatePasswordRequirements } from '../utils/validators.js';
-import { ASSETS } from '../utils/assets.js';
-import { preloadGoogleOAuth, triggerGoogleOAuth } from '../components/GoogleSignInModal.jsx';
+import AuthBrandHeader from '../components/AuthBrandHeader.jsx';
+import PasswordRulesBox from '../components/PasswordRulesBox.jsx';
 
 function LoginPage() {
-  const { activeUser, login, loginWithGoogle, logout } = useAuth();
+  const { activeUser, login, logout } = useAuth();
   const { showToast } = useToast();
+  const { handleGoogleLogin } = useGoogleAuth();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
 
@@ -36,39 +38,24 @@ function LoginPage() {
     }
   }, [prefillEmail]);
 
-  const handleGoogleSuccess = useCallback(
-    (googleProfile) => {
-      const res = loginWithGoogle(googleProfile);
-      showToast(`Signed in with Google as ${res.account.name}!`, 'success');
-      const targetPath = redirectTarget ? decodeURIComponent(redirectTarget) : '/';
-      const safeTarget = targetPath.startsWith('/') ? targetPath : '/';
-      navigate(safeTarget, { replace: true });
-    },
-    [loginWithGoogle, navigate, redirectTarget, showToast]
-  );
-
-  useEffect(() => {
-    return preloadGoogleOAuth({
-      onSuccess: handleGoogleSuccess,
-      showToast
-    });
-  }, [handleGoogleSuccess, showToast]);
-
   useEffect(() => {
     if (msgType === 'login_required') {
       setBanner({
         type: 'info',
-        html: '🔒 <strong>Login Required:</strong> Please log in to access your Sanjog profile, matches, messages, and protected matrimonial features.'
+        title: '🔒 Login Required:',
+        text: ' Please log in to access your Sanjog profile, matches, messages, and protected matrimonial features.'
       });
     } else if (msgType === 'registered') {
       setBanner({
         type: 'success',
-        html: '🎉 <strong>Account Created Successfully!</strong> Please enter your password to sign in.'
+        title: '🎉 Account Created Successfully!',
+        text: ' Please enter your password to sign in.'
       });
     } else if (msgType === 'logged_out') {
       setBanner({
         type: 'info',
-        html: '👋 <strong>Logged Out:</strong> You have been signed out safely. Your saved profile data remains preserved.'
+        title: '👋 Logged Out:',
+        text: ' You have been signed out safely. Your saved profile data remains preserved.'
       });
     } else if (activeUser) {
       setBanner({
@@ -99,13 +86,6 @@ function LoginPage() {
       showToast('Enter your email address above to receive reset instructions.', 'info');
       emailRef.current?.focus();
     }
-  };
-
-  const handleGoogleLogin = () => {
-    triggerGoogleOAuth({
-      onSuccess: handleGoogleSuccess,
-      showToast
-    });
   };
 
   const handleSubmit = (e) => {
@@ -189,16 +169,7 @@ function LoginPage() {
 
         <section className="right-section">
           <div className="form-box">
-            <div className="brand">
-              <Link to="/" className="brand-header-row" style={{ textDecoration: 'none', color: 'inherit' }}>
-                <div className="brand-logo">
-                  <img src={ASSETS.logoImg} alt="Sanjog Logo" className="brand-logo-img" />
-                  <span className="brand-name">Sanjog</span>
-                </div>
-                <span className="brand-divider">|</span>
-                <span className="brand-tagline">Choose Your Forever</span>
-              </Link>
-            </div>
+            <AuthBrandHeader />
 
             <h2>Welcome Back</h2>
             <p className="subtitle">Please enter your details to sign in</p>
@@ -208,7 +179,7 @@ function LoginPage() {
                 {banner.activeSession && activeUser ? (
                   <>
                     ℹ️ You are currently signed in as <strong>{activeUser.name}</strong> ({activeUser.email}).{' '}
-                    <Link to="/my-profile" style={{ color: '#8D3F50', fontWeight: 600, textDecoration: 'underline' }}>
+                    <Link to="/my-profile" style={{ color: 'var(--primary)', fontWeight: 600, textDecoration: 'underline' }}>
                       View Profile
                     </Link>{' '}
                     or{' '}
@@ -219,7 +190,7 @@ function LoginPage() {
                         background: 'none',
                         border: 'none',
                         padding: 0,
-                        color: '#8D3F50',
+                        color: 'var(--primary)',
                         fontWeight: 600,
                         textDecoration: 'underline',
                         cursor: 'pointer'
@@ -231,13 +202,16 @@ function LoginPage() {
                 ) : banner.notFoundIdentifier ? (
                   <>
                     ❌ No account found for &quot;<strong>{banner.notFoundIdentifier}</strong>&quot;. Please{' '}
-                    <Link to="/signup" style={{ color: '#8D3F50', fontWeight: 600, textDecoration: 'underline' }}>
+                    <Link to="/signup" style={{ color: 'var(--primary)', fontWeight: 600, textDecoration: 'underline' }}>
                       create an account first
                     </Link>
                     .
                   </>
-                ) : banner.html ? (
-                  <span dangerouslySetInnerHTML={{ __html: banner.html }} />
+                ) : banner.title ? (
+                  <>
+                    <strong>{banner.title}</strong>
+                    {banner.text}
+                  </>
                 ) : (
                   banner.text
                 )}
@@ -308,31 +282,7 @@ function LoginPage() {
                   </button>
                 </div>
 
-                <div className="password-rules-box" id="password-rules-box">
-                  <span style={{ fontWeight: 600, color: '#8D3F50', display: 'block', marginBottom: '5px' }}>
-                    Password Requirements:
-                  </span>
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4px' }}>
-                    <span className={`rule-item ${password ? (passwordRules.len ? 'rule-valid' : 'rule-invalid') : ''}`}>
-                      {password ? (passwordRules.len ? '✓' : '✗') : '⚪'} At least 8 characters
-                    </span>
-                    <span className={`rule-item ${password ? (passwordRules.upper ? 'rule-valid' : 'rule-invalid') : ''}`}>
-                      {password ? (passwordRules.upper ? '✓' : '✗') : '⚪'} Uppercase letter (A–Z)
-                    </span>
-                    <span className={`rule-item ${password ? (passwordRules.lower ? 'rule-valid' : 'rule-invalid') : ''}`}>
-                      {password ? (passwordRules.lower ? '✓' : '✗') : '⚪'} Lowercase letter (a–z)
-                    </span>
-                    <span className={`rule-item ${password ? (passwordRules.num ? 'rule-valid' : 'rule-invalid') : ''}`}>
-                      {password ? (passwordRules.num ? '✓' : '✗') : '⚪'} Number (0–9)
-                    </span>
-                    <span
-                      className={`rule-item ${password ? (passwordRules.special ? 'rule-valid' : 'rule-invalid') : ''}`}
-                      style={{ gridColumn: 'span 2' }}
-                    >
-                      {password ? (passwordRules.special ? '✓' : '✗') : '⚪'} Special char (@, #, $, !, etc.)
-                    </span>
-                  </div>
-                </div>
+                <PasswordRulesBox password={password} rules={passwordRules} variant="login" />
               </div>
 
               <div className="form-options">
@@ -387,14 +337,14 @@ function LoginPage() {
 
               <div className="demo-accounts-box">
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
-                  <strong style={{ color: '#8D3F50' }}>🎓 College Evaluation Demo Account</strong>
+                  <strong style={{ color: 'var(--primary)' }}>🎓 College Evaluation Demo Account</strong>
                   <span style={{ fontSize: '10.5px', color: '#888' }}>Pre-filled for Evaluation</span>
                 </div>
                 <div className="demo-account-item">
                   <div>
                     <strong>Garima Madadh</strong>
                     <br />
-                    <code style={{ color: '#8D3F50', fontSize: '11.5px' }}>garima@example.com</code> |{' '}
+                    <code style={{ color: 'var(--primary)', fontSize: '11.5px' }}>garima@example.com</code> |{' '}
                     <code style={{ fontSize: '11.5px' }}>Garima@123</code>
                   </div>
                   <button type="button" className="demo-account-fill-btn" onClick={handleFillDemo}>

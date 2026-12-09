@@ -6,7 +6,7 @@
   display: grid;
   grid-template-columns: 340px 1fr;
   height: 620px;
-  background: #ffffff;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   overflow: hidden;
@@ -23,7 +23,7 @@
 .chat-sidebar-header {
   padding: 18px 20px;
   border-bottom: 1px solid var(--border);
-  background: #ffffff;
+  background: var(--surface);
 }
 
 .chat-sidebar-header h3 {
@@ -56,7 +56,7 @@
 .chat-main {
   display: flex;
   flex-direction: column;
-  background: #ffffff;
+  background: var(--surface);
 }
 
 .chat-header {
@@ -73,7 +73,7 @@
   flex: 1;
   padding: 20px;
   overflow-y: auto;
-  background: #FAF6F5;
+  background: var(--bg-subtle);
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -94,7 +94,7 @@
 
 /* Received Message: Rounded with bottom-left point */
 .bubble.received {
-  background: #ffffff;
+  background: var(--surface);
   color: var(--text-dark);
   border: 1px solid var(--border-light);
   border-radius: 18px 18px 18px 4px;
@@ -112,7 +112,7 @@
   border-top: 1px solid var(--border);
   display: flex;
   gap: 12px;
-  background: #ffffff;
+  background: var(--surface);
 }
 
 @media (max-width: 900px) {

@@ -2,17 +2,31 @@
    SANJOG MATRIMONIAL - MAIN CONSOLIDATED STYLESHEET (home.css)
    ========================================================== */
 
-/* 1. CSS Custom Properties / Color Palette */
+/* 1. CSS Custom Properties / Theme Tokens */
 :root {
+  color-scheme: light;
   --primary: #8D3F50;
   --primary-dark: #743241;
   --primary-light: #B46576;
+  --primary-tint: rgba(141, 63, 80, 0.08);
   --secondary: #D4A373;
+  --secondary-light: #F7EDE2;
+  --badge-premium-text: #8C5D2C;
+  --bg-page: #F8F3EC;
   --bg-cream: #FFFAF8;
+  --bg-subtle: #FAF6F5;
+  --bg-input: #F8F3F1;
+  --navbar-bg: #FFFAF8;
   --surface: #FFFFFF;
+  --surface-elevated: #FFFFFF;
   --text-dark: #3B292C;
+  --text-body: #49393C;
   --text-muted: #7A686B;
   --border: #E8D8D8;
+  --border-light: #F2E9E9;
+  --img-placeholder: #ECE3E1;
+  --success: #2E7D32;
+  --success-bg: #E8F5E9;
   --font-brand: 'Cormorant Garamond', 'Playfair Display', serif;
   --font-heading: 'Playfair Display', serif;
   --font-body: 'Poppins', sans-serif;
@@ -21,6 +35,55 @@
   --shadow-md: 0 6px 20px rgba(59, 41, 44, 0.10);
   --shadow-lg: 0 12px 32px rgba(59, 41, 44, 0.15);
   --radius: 12px;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --primary: #A34B60;
+  --primary-dark: #B85A70;
+  --primary-light: #C97A8B;
+  --primary-tint: rgba(163, 75, 96, 0.22);
+  --secondary: #D4A373;
+  --secondary-light: #3A2C30;
+  --badge-premium-text: #E6B88A;
+  --bg-page: #211A1D;
+  --bg-cream: #292024;
+  --bg-subtle: #261D21;
+  --bg-input: #241B1F;
+  --navbar-bg: #292024;
+  --surface: #302429;
+  --surface-elevated: #3A2C32;
+  --text-dark: #F8E9E5;
+  --text-body: #D2BFC0;
+  --text-muted: #B09B9E;
+  --border: #574047;
+  --border-light: #443238;
+  --img-placeholder: #382A30;
+  --success: #4CAF50;
+  --success-bg: rgba(76, 175, 80, 0.18);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 6px 22px rgba(0, 0, 0, 0.38);
+  --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.48);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-page);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
+  border: 2px solid var(--bg-page);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
 }
 
 /* 2. Global Reset */
@@ -41,8 +104,8 @@ html {
 
 body {
   font-family: var(--font-body);
-  background-color: #F8F3EC !important;
-  background-image: none !important;
+  background-color: var(--bg-page);
+  background-image: none;
   color: var(--text-dark);
   line-height: 1.6;
   overflow-x: clip;
@@ -50,6 +113,7 @@ body {
   min-height: 100vh;
   margin: 0;
   padding: 0;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 #root {
@@ -60,11 +124,16 @@ body {
   overflow-x: clip;
 }
 
+img {
+  max-width: 100%;
+  height: auto;
+}
+
 .container {
   width: 100%;
   max-width: 100%;
   margin: 0;
-  padding: 0 16px;
+  padding: 0 24px;
   box-sizing: border-box;
 }
 
@@ -73,7 +142,7 @@ body {
   position: sticky;
   top: 0;
   width: 100%;
-  background: #FFFAF8;
+  background: var(--navbar-bg);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-top: none;
@@ -84,6 +153,7 @@ body {
   z-index: 1000;
   box-shadow: 0 4px 22px rgba(141, 63, 80, 0.08), 0 2px 8px rgba(212, 163, 115, 0.12);
   overflow: visible;
+  transition: background-color 0.25s ease;
 }
 
 /* Understated Floral Line-Art Detailing in Navbar Corners */
@@ -116,7 +186,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  height: 94px;
+  height: 74px;
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
@@ -127,15 +197,21 @@ body {
 .brand-logo {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   text-decoration: none;
   flex-shrink: 0;
 }
 
 .brand-logo-img {
-  height: 42px;
+  height: 34px;
   width: auto;
   object-fit: contain;
+}
+
+:root[data-theme='dark'] .brand-logo-img {
+  background: #FFFAF8;
+  border-radius: 8px;
+  padding: 2px;
 }
 
 .logo-text {
@@ -145,7 +221,7 @@ body {
 
 .logo-main {
   font-family: var(--font-brand);
-  font-size: 1.95rem;
+  font-size: 1.55rem;
   font-weight: 700;
   color: var(--text-dark);
   line-height: 1;
@@ -154,7 +230,7 @@ body {
 .logo-tagline {
   display: block;
   font-family: var(--font-brand);
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   font-style: italic;
   font-weight: 600;
   color: var(--primary);
@@ -164,7 +240,7 @@ body {
 .nav-menu {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -172,10 +248,10 @@ body {
 
 .nav-link {
   text-decoration: none;
-  font-size: 16.5px;
+  font-size: 14.5px;
   font-weight: 500;
   color: var(--primary);
-  padding: 7px 10px;
+  padding: 6px 9px;
   border-radius: 8px;
   transition: all 0.22s ease;
   position: relative;
@@ -185,15 +261,36 @@ body {
 
 .nav-link:hover {
   color: var(--primary-dark);
-  background: rgba(141, 63, 80, 0.05);
+  background: var(--primary-tint);
 }
 
 .nav-link.active {
   color: var(--primary-dark);
   font-weight: 600;
-  background: rgba(141, 63, 80, 0.09);
-  box-shadow: inset 0 0 0 1px rgba(141, 63, 80, 0.14);
+  background: var(--primary-tint);
+  box-shadow: inset 0 0 0 1px rgba(163, 75, 96, 0.24);
   cursor: pointer;
+}
+
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--primary);
+  cursor: pointer;
+  transition: var(--transition);
+  flex-shrink: 0;
+}
+
+.theme-toggle-btn:hover {
+  border-color: var(--secondary);
+  background: var(--primary-tint);
+  color: var(--secondary);
 }
 
 .nav-toggle,
@@ -209,10 +306,10 @@ body {
 }
 
 /* Delicate Gold Separator Lines with Ornamental Motifs between Logo, Navigation, and Actions */
-@media (min-width: 992px) {
+@media (min-width: 1121px) {
   .brand-logo {
     position: relative;
-    padding-right: 22px;
+    padding-right: 18px;
     margin-right: 4px;
   }
 
@@ -233,7 +330,7 @@ body {
 
   .nav-actions {
     position: relative;
-    padding-left: 22px;
+    padding-left: 18px;
     margin-left: 4px;
   }
 
@@ -254,21 +351,10 @@ body {
 }
 
 /* Responsive Font Scaling for Prominent Navigation Tabs */
-@media (max-width: 1366px) and (min-width: 1160px) {
+@media (max-width: 1366px) and (min-width: 1121px) {
   .nav-link {
-    font-size: 15.5px;
-    padding: 6px 8px;
-  }
-
-  .nav-menu {
-    gap: 4px;
-  }
-}
-
-@media (max-width: 1159px) and (min-width: 992px) {
-  .nav-link {
-    font-size: 14.5px;
-    padding: 5px 6px;
+    font-size: 13.5px;
+    padding: 5px 7px;
   }
 
   .nav-menu {
@@ -281,6 +367,12 @@ body {
 
   .nav-actions {
     padding-left: 14px;
+    gap: 8px;
+  }
+
+  .nav-actions .btn {
+    padding: 6px 12px;
+    font-size: 13px;
   }
 }
 
@@ -288,10 +380,10 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 40px;
-  padding: 7px 16px;
+  min-height: 36px;
+  padding: 6px 14px;
   border-radius: 8px;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
   font-family: var(--font-body);
   text-decoration: none;
@@ -332,12 +424,12 @@ body {
 /* 4. Hero Section with Wedding Background Fallback */
 .hero-section {
   position: relative;
-  min-height: clamp(400px, 58vh, 500px);
+  min-height: clamp(320px, 46vh, 410px);
   display: flex;
   align-items: center;
   justify-content: center;
   background: url("../../loginimages/lights.jpg") center 25% / cover no-repeat;
-  padding: 40px 0;
+  padding: 28px 0;
   color: #ffffff;
   text-align: center;
 }
@@ -355,7 +447,7 @@ body {
 .hero-content {
   position: relative;
   z-index: 2;
-  max-width: 860px;
+  max-width: 820px;
   margin: 0 auto;
 }
 
@@ -363,38 +455,39 @@ body {
   display: inline-block;
   background: rgba(255, 255, 255, 0.18);
   border: 1px solid rgba(255, 255, 255, 0.3);
-  padding: 6px 18px;
+  padding: 5px 15px;
   border-radius: 30px;
-  font-size: 13px;
-  margin-bottom: 20px;
+  font-size: 12.5px;
+  margin-bottom: 14px;
   backdrop-filter: blur(5px);
 }
 
 .hero-title {
   font-family: var(--font-heading);
-  font-size: clamp(1.9rem, 2.6vw, 2.45rem);
+  font-size: clamp(1.7rem, 2.2vw, 2.15rem);
   font-weight: 700;
   line-height: 1.18;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
 }
 
 .hero-subtitle {
-  font-size: 15.5px;
-  line-height: 1.55;
+  font-size: 14.5px;
+  line-height: 1.5;
   color: rgba(255, 255, 255, 0.92);
-  max-width: 620px;
-  margin: 0 auto 20px;
+  max-width: 600px;
+  margin: 0 auto 16px;
 }
 
 /* Quick Search Box */
 .quick-search-box {
-  background: #ffffff;
+  background: var(--surface);
   border-radius: var(--radius);
   padding: 24px;
   box-shadow: var(--shadow-lg);
   margin-top: 36px;
   text-align: left;
+  border: 1px solid var(--border);
 }
 
 .quick-search-form {
@@ -425,7 +518,7 @@ body {
 
 .form-control:focus {
   border-color: var(--primary);
-  background: #ffffff;
+  background: var(--surface);
 }
 
 /* 5. Buttons */
@@ -442,6 +535,13 @@ body {
   cursor: pointer;
   transition: var(--transition);
   border: none;
+}
+
+.btn:disabled,
+.btn[disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
 }
 
 .btn-lg {
@@ -478,7 +578,7 @@ body {
 }
 
 .btn-white {
-  background: #ffffff;
+  background: var(--surface);
   color: var(--primary);
 }
 
@@ -492,11 +592,11 @@ body {
 
 /* 6. Sections & Cards */
 .section {
-  padding: clamp(36px, 4vw, 50px) 0;
+  padding: clamp(28px, 3vw, 38px) 0;
 }
 
 .section-light {
-  background-color: #F8F3EC;
+  background-color: var(--bg-page);
   position: relative;
   border-top: 2px solid #D4A373;
   border-bottom: 2px solid #D4A373;
@@ -504,18 +604,18 @@ body {
 }
 
 .section-white {
-  background: #ffffff;
+  background: var(--bg-cream);
 }
 
 .section-header {
   text-align: center;
-  max-width: 620px;
-  margin: 0 auto 28px auto;
+  max-width: 600px;
+  margin: 0 auto 22px auto;
 }
 
 .section-subtitle {
   color: var(--primary);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 1px;
@@ -523,15 +623,15 @@ body {
 
 .section-title {
   font-family: var(--font-heading);
-  font-size: clamp(1.65rem, 2vw, 2rem);
+  font-size: clamp(1.45rem, 1.8vw, 1.75rem);
   color: var(--text-dark);
-  margin: 6px 0 10px 0;
+  margin: 4px 0 8px 0;
 }
 
 .section-description {
   color: var(--text-muted);
-  font-size: 14.5px;
-  line-height: 1.52;
+  font-size: 14px;
+  line-height: 1.5;
 }
 
 /* Feature & Step Grids */
@@ -553,11 +653,11 @@ body {
 .feature-card,
 .step-card,
 .testimonial-card {
-  background: #ffffff;
+  background: var(--surface);
   padding: 16px 16px;
   border-radius: var(--radius);
   border: 1px solid var(--border);
-  box-shadow: 0 2px 8px rgba(59, 41, 44, 0.05);
+  box-shadow: var(--shadow-sm);
   transition: var(--transition);
   width: 100%;
 }
@@ -565,7 +665,7 @@ body {
 .feature-card .feature-title,
 .step-card .step-title {
   color: #D4A373 !important;
-  font-size: 19px;
+  font-size: 17px;
   font-weight: 600;
   line-height: 1.3;
   margin-bottom: 6px;
@@ -575,9 +675,9 @@ body {
 .feature-card p,
 .step-card p,
 .testimonial-card p {
-  font-size: 14.5px;
+  font-size: 13.5px;
   line-height: 1.5;
-  color: #49393C;
+  color: var(--text-body);
 }
 
 .feature-card:hover,
@@ -606,13 +706,13 @@ body {
 /* 7. Profile Cards Grid */
 .profile-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
   width: 100%;
 }
 
 .profile-card {
-  background: #ffffff;
+  background: var(--surface);
   border-radius: var(--radius);
   overflow: hidden;
   border: 1px solid var(--border);
@@ -629,7 +729,10 @@ body {
 
 .profile-card-img-wrap {
   position: relative;
-  height: clamp(220px, 17.5vw, 240px);
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: var(--img-placeholder);
 }
 
 .profile-card-img {
@@ -637,6 +740,7 @@ body {
   height: 100%;
   object-fit: cover;
   object-position: 50% 15%;
+  display: block;
 }
 
 .profile-card-badges {
@@ -693,13 +797,8 @@ body {
   font-size: 11px;
 }
 
-.profile-card-html {
-  font-size: 16px;
-  -webkit-text-size-adjust: 100%;
-}
-
-body {
-  padding: 18px;
+.profile-card-body {
+  padding: 16px;
 }
 
 .profile-card-name-row {
@@ -758,7 +857,7 @@ body {
 .stats-section {
   background: var(--primary);
   color: #ffffff;
-  padding: 44px 0;
+  padding: 32px 0;
 }
 
 .stats-grid {
@@ -892,28 +991,7 @@ body {
 }
 
 /* 10. Responsive Media Queries */
-@media (max-width: 1024px) {
-
-  .features-grid,
-  .steps-grid,
-  .profile-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .testimonials-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .quick-search-form {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-@media (max-width: 992px) {
-  .container {
-    padding: 0 18px;
-  }
-
+@media (max-width: 1120px) {
   .nav-toggle-btn {
     display: inline-flex !important;
     align-items: center;
@@ -922,7 +1000,7 @@ body {
     height: 40px;
     border: 1px solid rgba(212, 163, 115, 0.55);
     border-radius: 8px;
-    background: #FFFAF8;
+    background: var(--navbar-bg);
     color: var(--primary-dark);
     font-size: 20px;
     cursor: pointer;
@@ -932,10 +1010,10 @@ body {
 
   .navbar .nav-menu {
     position: absolute;
-    top: 94px;
+    top: 74px;
     left: 0;
     right: 0;
-    background: #FFFAF8;
+    background: var(--navbar-bg);
     flex-direction: column;
     align-items: stretch;
     padding: 18px 20px;
@@ -978,6 +1056,38 @@ body {
   }
 }
 
+@media (max-width: 1024px) {
+  .features-grid,
+  .steps-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .profile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .profile-card-footer .btn {
+    padding: 7px 10px;
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+
+  .testimonials-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .quick-search-form {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 992px) {
+  .container {
+    padding: 0 18px;
+  }
+}
+
 @media (max-width: 768px) {
   .container {
     padding: 0 16px;
@@ -993,7 +1103,6 @@ body {
 
   .features-grid,
   .steps-grid,
-  .profile-grid,
   .stats-grid,
   .footer-grid {
     grid-template-columns: 1fr;
@@ -1004,6 +1113,12 @@ body {
   .testimonial-card,
   .profile-card {
     max-width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .profile-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -1089,7 +1204,9 @@ body {
 }
 
 .sanjog-modal-card {
-  background: #ffffff;
+  background: var(--surface);
+  color: var(--text-dark);
+  border: 1px solid var(--border);
   border-radius: var(--radius-md);
   max-width: 500px;
   width: 100%;
@@ -1148,8 +1265,8 @@ body {
 
 /* 3. Feature Card Wedding Border */
 .feature-card {
-  border: 1.5px solid #E9D8C5;
-  background: #ffffff;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
   position: relative;
   z-index: 2;
 }

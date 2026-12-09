@@ -244,7 +244,7 @@ function FindMatchesPage() {
           style={{
             textAlign: 'center',
             padding: '50px 20px',
-            background: '#fff',
+            background: 'var(--surface)',
             border: '1.5px solid #D4A373',
             borderRadius: 'var(--radius-md)',
             boxShadow: 'var(--shadow-sm)',

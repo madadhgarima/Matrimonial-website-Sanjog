@@ -280,7 +280,7 @@ function RegisterProfilePage() {
         <div
           className="form-part-header"
           style={{
-            background: 'linear-gradient(135deg, #FFF9F3 0%, #FFFFFF 100%)',
+            background: 'linear-gradient(135deg, var(--bg-cream) 0%, var(--surface) 100%)',
             borderLeft: '5px solid var(--primary)',
             padding: '18px 24px',
             marginBottom: '24px',
@@ -301,7 +301,7 @@ function RegisterProfilePage() {
               👤 Personal Details
             </h2>
           </div>
-          <span style={{ fontSize: '12.5px', color: 'var(--text-muted)', background: '#fff', padding: '5px 14px', borderRadius: '20px', border: '1px solid var(--border)' }}>
+          <span style={{ fontSize: '12.5px', color: 'var(--text-muted)', background: 'var(--surface)', padding: '5px 14px', borderRadius: '20px', border: '1px solid var(--border)' }}>
             Your Biodata &amp; Background
           </span>
         </div>
@@ -637,7 +637,7 @@ function RegisterProfilePage() {
           className="form-part-header"
           id="partner-preferences"
           style={{
-            background: 'linear-gradient(135deg, #FFF9F3 0%, #FFFFFF 100%)',
+            background: 'linear-gradient(135deg, var(--bg-cream) 0%, var(--surface) 100%)',
             borderLeft: '5px solid var(--secondary)',
             padding: '18px 24px',
             margin: '36px 0 24px 0',
@@ -658,7 +658,7 @@ function RegisterProfilePage() {
               💍 Partner Preferences
             </h2>
           </div>
-          <span style={{ fontSize: '12.5px', color: 'var(--text-muted)', background: '#fff', padding: '5px 14px', borderRadius: '20px', border: '1px solid var(--border)' }}>
+          <span style={{ fontSize: '12.5px', color: 'var(--text-muted)', background: 'var(--surface)', padding: '5px 14px', borderRadius: '20px', border: '1px solid var(--border)' }}>
             Qualities &amp; Expectations in Ideal Match
           </span>
         </div>
@@ -903,7 +903,7 @@ function RegisterProfilePage() {
         {/* Terms and Submit */}
         <div
           style={{
-            background: '#fff',
+            background: 'var(--surface)',
             border: '1px solid var(--border)',
             borderRadius: 'var(--radius-lg)',
             padding: '24px',

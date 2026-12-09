@@ -1,17 +1,17 @@
-import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import React, { useState, useRef } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth.js';
 import { useToast } from '../hooks/useToast.js';
+import { useGoogleAuth } from '../hooks/useGoogleAuth.js';
 import { validateEmailFormat, validatePasswordRequirements } from '../utils/validators.js';
-import { ASSETS } from '../utils/assets.js';
-import { preloadGoogleOAuth, triggerGoogleOAuth } from '../components/GoogleSignInModal.jsx';
+import AuthBrandHeader from '../components/AuthBrandHeader.jsx';
+import PasswordRulesBox from '../components/PasswordRulesBox.jsx';
 
 function SignupPage() {
-  const { activeUser, signup, loginWithGoogle, logout } = useAuth();
+  const { activeUser, signup, logout } = useAuth();
   const { showToast } = useToast();
+  const { handleGoogleLogin } = useGoogleAuth();
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
-  const redirectTarget = searchParams.get('redirect');
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -32,31 +32,6 @@ function SignupPage() {
   const confirmRef = useRef(null);
 
   const passwordRules = validatePasswordRequirements(password).rules;
-
-  const handleGoogleSuccess = useCallback(
-    (googleProfile) => {
-      const res = loginWithGoogle(googleProfile);
-      showToast(`Signed in with Google as ${res.account.name}!`, 'success');
-      const targetPath = redirectTarget ? decodeURIComponent(redirectTarget) : '/';
-      const safeTarget = targetPath.startsWith('/') ? targetPath : '/';
-      navigate(safeTarget, { replace: true });
-    },
-    [loginWithGoogle, navigate, redirectTarget, showToast]
-  );
-
-  useEffect(() => {
-    return preloadGoogleOAuth({
-      onSuccess: handleGoogleSuccess,
-      showToast
-    });
-  }, [handleGoogleSuccess, showToast]);
-
-  const handleGoogleLogin = () => {
-    triggerGoogleOAuth({
-      onSuccess: handleGoogleSuccess,
-      showToast
-    });
-  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -146,16 +121,7 @@ function SignupPage() {
 
         <section className="right-section">
           <div className="form-box">
-            <div className="brand">
-              <Link to="/" className="brand-header-row" style={{ textDecoration: 'none', color: 'inherit' }}>
-                <div className="brand-logo">
-                  <img src={ASSETS.logoImg} alt="Sanjog Logo" className="brand-logo-img" />
-                  <span className="brand-name">Sanjog</span>
-                </div>
-                <span className="brand-divider">|</span>
-                <span className="brand-tagline">Choose Your Forever</span>
-              </Link>
-            </div>
+            <AuthBrandHeader />
 
             <h2>Create Account</h2>
             <p className="subtitle">Register in seconds to discover verified life matches</p>
@@ -163,7 +129,7 @@ function SignupPage() {
             {activeUser && !banner && (
               <div className="auth-msg-banner auth-msg-info" role="alert">
                 ℹ️ You are currently signed in as <strong>{activeUser.name}</strong> ({activeUser.email}).{' '}
-                <Link to="/my-profile" style={{ color: '#8D3F50', fontWeight: 600 }}>
+                <Link to="/my-profile" style={{ color: 'var(--primary)', fontWeight: 600 }}>
                   Go to Profile
                 </Link>{' '}
                 or{' '}
@@ -174,7 +140,7 @@ function SignupPage() {
                     background: 'none',
                     border: 'none',
                     padding: 0,
-                    color: '#8D3F50',
+                    color: 'var(--primary)',
                     fontWeight: 600,
                     textDecoration: 'underline',
                     cursor: 'pointer'
@@ -192,7 +158,7 @@ function SignupPage() {
                     ❌ An account with <strong>{banner.duplicateEmail}</strong> already exists. Please{' '}
                     <Link
                       to={`/login?email=${encodeURIComponent(banner.duplicateEmail)}`}
-                      style={{ color: '#8D3F50', fontWeight: 600, textDecoration: 'underline' }}
+                      style={{ color: 'var(--primary)', fontWeight: 600, textDecoration: 'underline' }}
                     >
                       sign in here
                     </Link>
@@ -297,29 +263,12 @@ function SignupPage() {
                 </div>
 
                 {showRulesBox && (
-                  <div id="reg-password-rules" className="password-rules-box">
-                    <div style={{ fontWeight: 600, marginBottom: '6px', color: '#49393C' }}>Password must contain:</div>
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4px' }}>
-                      <span className={`rule-item ${password ? (passwordRules.len ? 'rule-valid' : 'rule-invalid') : ''}`}>
-                        {password ? (passwordRules.len ? '✓' : '✗') : '⚪'} At least 8 characters
-                      </span>
-                      <span className={`rule-item ${password ? (passwordRules.upper ? 'rule-valid' : 'rule-invalid') : ''}`}>
-                        {password ? (passwordRules.upper ? '✓' : '✗') : '⚪'} Uppercase letter (A–Z)
-                      </span>
-                      <span className={`rule-item ${password ? (passwordRules.lower ? 'rule-valid' : 'rule-invalid') : ''}`}>
-                        {password ? (passwordRules.lower ? '✓' : '✗') : '⚪'} Lowercase letter (a–z)
-                      </span>
-                      <span className={`rule-item ${password ? (passwordRules.num ? 'rule-valid' : 'rule-invalid') : ''}`}>
-                        {password ? (passwordRules.num ? '✓' : '✗') : '⚪'} Number (0–9)
-                      </span>
-                      <span className={`rule-item ${password ? (passwordRules.special ? 'rule-valid' : 'rule-invalid') : ''}`}>
-                        {password ? (passwordRules.special ? '✓' : '✗') : '⚪'} Special character (@#$%!...)
-                      </span>
-                      <span className={`rule-item ${password ? (passwordRules.noSpace ? 'rule-valid' : 'rule-invalid') : ''}`}>
-                        {password ? (passwordRules.noSpace ? '✓' : '✗') : '⚪'} No spaces
-                      </span>
-                    </div>
-                  </div>
+                  <PasswordRulesBox
+                    id="reg-password-rules"
+                    password={password}
+                    rules={passwordRules}
+                    variant="signup"
+                  />
                 )}
               </div>
 
@@ -372,8 +321,8 @@ function SignupPage() {
                     required
                   />
                   <label htmlFor="reg-terms">
-                    I agree to Sanjog&apos;s <Link to="/help-support" style={{ color: '#8D3F50' }}>Terms</Link> &amp;{' '}
-                    <Link to="/help-support" style={{ color: '#8D3F50' }}>Privacy Policy</Link>
+                    I agree to Sanjog&apos;s <Link to="/help-support" style={{ color: 'var(--primary)' }}>Terms</Link> &amp;{' '}
+                    <Link to="/help-support" style={{ color: 'var(--primary)' }}>Privacy Policy</Link>
                   </label>
                 </div>
               </div>

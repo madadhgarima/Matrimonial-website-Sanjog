@@ -12,7 +12,7 @@ function NotFound() {
         <div
           className="section-header"
           style={{
-            background: '#ffffff',
+            background: 'var(--surface)',
             border: '1.5px solid #D4A373',
             borderRadius: '16px',
             padding: '48px 32px',

@@ -37,7 +37,7 @@ function Hero() {
               to="/find-matches"
               className="btn btn-white btn-lg"
               style={{
-                background: 'rgba(255,255,255,0.95)',
+                background: 'var(--surface)',
                 color: 'var(--primary)'
               }}
             >

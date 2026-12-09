@@ -16,7 +16,7 @@
    Compact portrait photo on the left, Name/Profession/About directly beside it
    ========================================================================== */
 .biodata-top-card {
-  background: #ffffff;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 28px 32px;
@@ -44,6 +44,7 @@
   width: 160px;
   height: 195px;
   object-fit: cover;
+  object-position: 50% 15%;
   border-radius: var(--radius-md);
   border: 2.5px solid var(--primary);
   box-shadow: 0 4px 12px rgba(141, 63, 80, 0.14);
@@ -195,7 +196,7 @@
 
 /* Clean Info Card */
 .biodata-card {
-  background: #ffffff;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: 22px 24px;
@@ -268,7 +269,7 @@
    PHOTO ALBUM & GALLERY SECTION (Compact & Non-Dominant)
    ========================================================================== */
 .biodata-gallery-section {
-  background: #ffffff;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: 24px 28px;
@@ -331,6 +332,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 50% 15%;
   display: block;
 }
 
@@ -411,6 +413,22 @@
   .biodata-actions {
     justify-content: center;
     width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .biodata-photo-wrap {
+    width: 120px;
+  }
+
+  .biodata-photo {
+    width: 120px;
+    height: 148px;
+  }
+
+  .biodata-gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
   }
 
   .biodata-card {

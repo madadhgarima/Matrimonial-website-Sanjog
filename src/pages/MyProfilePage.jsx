@@ -74,7 +74,7 @@ function MyProfilePage() {
         <div
           id="no-profile-state"
           style={{
-            background: '#fff',
+            background: 'var(--surface)',
             border: '2px dashed var(--primary)',
             borderRadius: 'var(--radius-lg)',
             padding: '50px 30px',

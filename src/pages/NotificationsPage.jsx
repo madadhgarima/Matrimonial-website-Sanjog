@@ -42,7 +42,7 @@ function NotificationsPage() {
       {notifications.length === 0 ? (
         <div
           style={{
-            background: '#fff',
+            background: 'var(--surface)',
             border: '1px solid var(--border)',
             borderRadius: 'var(--radius-lg)',
             padding: '48px 20px',

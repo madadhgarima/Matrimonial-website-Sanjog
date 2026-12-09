@@ -5,27 +5,6 @@
    ========================================================================== */
 
 :root {
-  --primary: #8D3F50;
-  --primary-dark: #743241;
-  --primary-light: #B46576;
-  --primary-tint: rgba(141, 63, 80, 0.08);
-  --secondary: #D4A373;
-  --secondary-light: #F7EDE2;
-  --bg-cream: #FFFAF8;
-  --surface: #FFFFFF;
-  --text-dark: #3B292C;
-  --text-muted: #7A686B;
-  --border: #E8D8D8;
-  --border-light: #F2E9E9;
-  --success: #2E7D32;
-  --success-bg: #E8F5E9;
-  --font-brand: 'Cormorant Garamond', 'Playfair Display', serif;
-  --font-heading: 'Playfair Display', serif;
-  --font-body: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
-  --transition: all 0.25s ease;
-  --shadow-sm: 0 2px 8px rgba(59, 41, 44, 0.05);
-  --shadow-md: 0 6px 18px rgba(59, 41, 44, 0.09);
-  --shadow-lg: 0 12px 30px rgba(59, 41, 44, 0.12);
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 16px;
@@ -34,11 +13,12 @@
 
 .sanjog-inner-page {
   width: 100%;
-  background-color: #F8F3EC !important;
-  background-image: none !important;
+  background-color: var(--bg-page);
+  background-image: none;
   min-height: calc(100vh - 68px);
   display: flex;
   flex-direction: column;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .main-content {
@@ -52,13 +32,13 @@
   width: 100%;
   max-width: 100%;
   margin: 0;
-  padding-left: 16px;
-  padding-right: 16px;
+  padding-left: 24px;
+  padding-right: 24px;
   box-sizing: border-box;
 }
 
 .btn-secondary {
-  background: #ffffff;
+  background: var(--surface-elevated);
   color: var(--text-dark);
   border: 1.5px solid var(--border);
 }
@@ -102,7 +82,8 @@
 
 .badge-premium {
   background: var(--secondary-light);
-  color: #8C5D2C;
+  background: var(--secondary-light);
+  color: var(--badge-premium-text);
   border: 1px solid rgba(212, 163, 115, 0.35);
 }
 
@@ -113,8 +94,8 @@
   padding: 5px 12px;
   border-radius: 20px;
   background: var(--primary-tint);
-  color: var(--primary);
-  border: 1px solid rgba(141, 63, 80, 0.2);
+  color: var(--primary-light);
+  border: 1px solid rgba(163, 75, 96, 0.3);
   font-size: 12.5px;
   font-weight: 600;
 }
@@ -151,7 +132,7 @@
 }
 
 .notification-card.unread {
-  background: #FFFDFC;
+  background: var(--surface-elevated);
   border-left: 4px solid var(--primary);
 }
 
@@ -174,7 +155,7 @@
 }
 
 .filter-bar {
-  background: #ffffff;
+  background: var(--surface);
   border: 1.5px solid #D4A373 !important;
   border-radius: var(--radius-md);
   padding: 14px 18px;
@@ -243,13 +224,13 @@
 .faq-card,
 .contact-card,
 .story-card {
-  border: 1.5px solid #E9D8C5;
-  box-shadow: 0 4px 18px rgba(212, 163, 115, 0.08);
+  border: 1.5px solid var(--border);
+  box-shadow: var(--shadow-sm);
 }
 
 .my-match-card {
-  background: #ffffff;
-  border: 1.5px solid #E9D8C5;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 24px;
   box-shadow: var(--shadow-sm);
@@ -267,9 +248,9 @@
 }
 
 .profile-fav-btn.active {
-  color: #D32F2F !important;
-  background: #FFEAEA !important;
-  border-color: #FFCDD2 !important;
+  color: #E53935 !important;
+  background: var(--primary-tint) !important;
+  border-color: var(--primary) !important;
 }
 
 .btn-interest-sent {
@@ -282,8 +263,8 @@
 .api-spinner {
   width: 36px;
   height: 36px;
-  border: 3px solid #E9D8C5;
-  border-top-color: #8D3F50;
+  border: 3px solid var(--border);
+  border-top-color: var(--primary);
   border-radius: 50%;
   margin: 0 auto 14px auto;
   animation: sanjogSpin 0.8s linear infinite;

@@ -3,7 +3,7 @@
    ========================================================================== */
 
 .filter-bar {
-  background: #ffffff;
+  background: var(--surface);
   border-radius: var(--radius-lg);
   padding: 14px 18px;
   box-shadow: var(--shadow-sm);
@@ -65,20 +65,20 @@
 
 .form-input:focus, .form-select:focus {
   border-color: var(--primary);
-  background: #ffffff;
+  background: var(--surface);
   box-shadow: 0 0 0 3px var(--primary-tint);
 }
 
 /* Profile Catalog Grid */
 .profile-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
   width: 100%;
 }
 
 .profile-card {
-  background: #ffffff;
+  background: var(--surface);
   border-radius: var(--radius-lg);
   overflow: hidden;
   border: 1px solid var(--border);
@@ -97,9 +97,10 @@
 
 .profile-card-img-wrap {
   position: relative;
-  height: clamp(220px, 17.5vw, 240px);
-  background: #f0e6e6;
+  width: 100%;
+  aspect-ratio: 3 / 2;
   overflow: hidden;
+  background: var(--img-placeholder);
 }
 
 .profile-card-img {
@@ -130,9 +131,9 @@
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.9);
+  background: var(--surface);
   color: var(--text-muted);
-  border: none;
+  border: 1px solid var(--border);
   font-size: 16px;
   display: flex;
   align-items: center;
@@ -207,12 +208,13 @@
   text-align: center;
 }
 
-@media (max-width: 992px) {
-  .profile-grid { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 1024px) {
+  .profile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .filter-form { grid-template-columns: repeat(2, 1fr); }
+  .profile-card-actions .btn { padding: 7px 10px; font-size: 12.5px; white-space: nowrap; }
 }
 
 @media (max-width: 600px) {
-  .profile-grid { grid-template-columns: 1fr; }
+  .profile-grid { grid-template-columns: minmax(0, 1fr); }
   .filter-form { grid-template-columns: 1fr; }
 }

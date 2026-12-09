@@ -20,20 +20,12 @@ function FindMatchesPage() {
   const [profFilter, setProfFilter] = useState('all');
   const [sortBy, setSortBy] = useState('relevance');
 
-  // Background community directory sync (keeps REST API integration active without cluttering UI)
-  const [, setCommunityDirectory] = useState([]);
-
+  // Background community directory sync (keeps REST API integration active without unnecessary re-renders)
   useEffect(() => {
     const controller = new AbortController();
-    fetchCommunityDirectory({ signal: controller.signal })
-      .then((data) => {
-        if (Array.isArray(data)) {
-          setCommunityDirectory(data);
-        }
-      })
-      .catch(() => {
-        // Silent fallback when offline or in test environments
-      });
+    fetchCommunityDirectory({ signal: controller.signal }).catch(() => {
+      // Silent fallback when offline or in test environments
+    });
     return () => controller.abort();
   }, []);
 

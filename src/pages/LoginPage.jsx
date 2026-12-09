@@ -1,10 +1,10 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth.js';
 import { useToast } from '../hooks/useToast.js';
 import { validatePasswordRequirements } from '../utils/validators.js';
 import { ASSETS } from '../utils/assets.js';
-import GoogleSignInModal, { preloadGoogleOAuth, triggerGoogleOAuth } from '../components/GoogleSignInModal.jsx';
+import { preloadGoogleOAuth, triggerGoogleOAuth } from '../components/GoogleSignInModal.jsx';
 
 function LoginPage() {
   const { activeUser, login, loginWithGoogle, logout } = useAuth();
@@ -36,18 +36,23 @@ function LoginPage() {
     }
   }, [prefillEmail]);
 
+  const handleGoogleSuccess = useCallback(
+    (googleProfile) => {
+      const res = loginWithGoogle(googleProfile);
+      showToast(`Signed in with Google as ${res.account.name}!`, 'success');
+      const targetPath = redirectTarget ? decodeURIComponent(redirectTarget) : '/';
+      const safeTarget = targetPath.startsWith('/') ? targetPath : '/';
+      navigate(safeTarget, { replace: true });
+    },
+    [loginWithGoogle, navigate, redirectTarget, showToast]
+  );
+
   useEffect(() => {
     return preloadGoogleOAuth({
-      onSuccess: (googleProfile) => {
-        const res = loginWithGoogle(googleProfile);
-        showToast(`Signed in with Google as ${res.account.name}!`, 'success');
-        const targetPath = redirectTarget ? decodeURIComponent(redirectTarget) : '/';
-        const safeTarget = targetPath.startsWith('/') ? targetPath : '/';
-        navigate(safeTarget, { replace: true });
-      },
+      onSuccess: handleGoogleSuccess,
       showToast
     });
-  }, [loginWithGoogle, navigate, redirectTarget, showToast]);
+  }, [handleGoogleSuccess, showToast]);
 
   useEffect(() => {
     if (msgType === 'login_required') {
@@ -94,14 +99,6 @@ function LoginPage() {
       showToast('Enter your email address above to receive reset instructions.', 'info');
       emailRef.current?.focus();
     }
-  };
-
-  const handleGoogleSuccess = (googleProfile) => {
-    const res = loginWithGoogle(googleProfile);
-    showToast(`Signed in with Google as ${res.account.name}!`, 'success');
-    const targetPath = redirectTarget ? decodeURIComponent(redirectTarget) : '/';
-    const safeTarget = targetPath.startsWith('/') ? targetPath : '/';
-    navigate(safeTarget, { replace: true });
   };
 
   const handleGoogleLogin = () => {
@@ -414,7 +411,6 @@ function LoginPage() {
           </div>
         </section>
       </div>
-      <GoogleSignInModal />
     </div>
   );
 }

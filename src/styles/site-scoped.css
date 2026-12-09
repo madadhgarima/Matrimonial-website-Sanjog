@@ -28,9 +28,9 @@
 
 .sanjog-inner-page .page-header {
   background: linear-gradient(135deg, rgba(141, 63, 80, 0.06) 0%, rgba(59, 41, 44, 0.03) 100%);
-  padding: 24px 0 20px;
+  padding: 18px 0 16px;
   border-bottom: 1px solid var(--border);
-  margin-bottom: 24px;
+  margin-bottom: 18px;
 }
 
 .sanjog-inner-page .page-header-content {
@@ -43,7 +43,7 @@
 
 .sanjog-inner-page .page-title {
   font-family: var(--font-heading);
-  font-size: clamp(1.75rem, 2.2vw, 2.1rem);
+  font-size: clamp(1.625rem, 2vw, 2rem);
   color: var(--text-dark);
   margin-bottom: 4px;
 }
@@ -161,8 +161,8 @@
 .sanjog-inner-page .profile-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 26px;
-  margin-bottom: 50px;
+  gap: 18px;
+  margin-bottom: 32px;
   width: 100%;
 }
 
@@ -173,8 +173,8 @@
 .sanjog-inner-page .favorites-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  margin-bottom: 50px;
+  gap: 18px;
+  margin-bottom: 32px;
   align-items: stretch;
   width: 100%;
 }
@@ -231,7 +231,7 @@
 
 .sanjog-inner-page .profile-card-img-wrap {
   position: relative;
-  height: clamp(230px, 19vw, 275px);
+  height: clamp(220px, 17.5vw, 240px);
   background: #ECE3E1;
   overflow: hidden;
 }
@@ -285,7 +285,7 @@
 }
 
 .sanjog-inner-page .profile-card-body {
-  padding: 18px;
+  padding: 16px;
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -322,9 +322,9 @@
 }
 
 .sanjog-inner-page .profile-bio {
-  font-size: 12.5px;
+  font-size: 14px;
   color: #615254;
-  margin: 10px 0 16px;
+  margin: 8px 0 14px;
   line-height: 1.5;
   flex: 1;
 }
@@ -360,16 +360,22 @@
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 16px 20px;
+  padding: 14px 18px;
   margin-bottom: 14px;
   box-shadow: var(--shadow-sm);
 }
 
 .sanjog-inner-page .filter-form {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 12px;
   align-items: flex-end;
+}
+
+@media (min-width: 1080px) {
+  .sanjog-inner-page .filter-form {
+    grid-template-columns: 1.25fr 1.05fr 0.9fr 1fr 1fr 0.95fr 132px;
+  }
 }
 
 .sanjog-inner-page .form-group {
@@ -575,7 +581,7 @@
   }
 
 .sanjog-inner-page .profile-card-img-wrap {
-    height: 280px;
+    height: 220px;
   }
 
 .sanjog-inner-page .chat-messages {

@@ -177,21 +177,36 @@
   background: #ffffff;
   border: 1.5px solid #D4A373 !important;
   border-radius: var(--radius-md);
-  padding: 16px 20px;
+  padding: 14px 18px;
   margin-bottom: 14px;
-  box-shadow: 0 6px 24px rgba(212, 163, 115, 0.14), 0 2px 8px rgba(141, 63, 80, 0.05);
+  box-shadow: 0 4px 16px rgba(212, 163, 115, 0.12), 0 2px 6px rgba(141, 63, 80, 0.05);
   position: relative;
 }
 
 .sanjog-inner-page .filter-form {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 12px;
   align-items: flex-end;
 }
 
-.sanjog-inner-page #f-sort {
-  min-width: 185px;
+@media (min-width: 1080px) {
+  .sanjog-inner-page .filter-form {
+    grid-template-columns: 1.25fr 1.05fr 0.9fr 1fr 1fr 0.95fr 132px;
+  }
+
+  .sanjog-inner-page #f-sort {
+    min-width: 0;
+  }
+}
+
+.sanjog-inner-page .filter-form .form-input,
+.sanjog-inner-page .filter-form .form-select,
+.sanjog-inner-page .filter-form .btn {
+  height: 50px;
+  min-height: 50px;
+  padding-top: 8px;
+  padding-bottom: 8px;
 }
 
 .filter-bar::before,
@@ -263,24 +278,7 @@
   color: #ffffff !important;
 }
 
-/* API Directory Tabs & States */
-.source-tabs {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 20px;
-}
-
-.api-status-box {
-  background: #ffffff;
-  border: 1.5px solid #D4A373;
-  border-radius: var(--radius-lg);
-  padding: 48px 24px;
-  text-align: center;
-  box-shadow: var(--shadow-sm);
-  margin-bottom: 32px;
-}
-
+/* Loading Spinner (used by App PageLoader) */
 .api-spinner {
   width: 36px;
   height: 36px;
@@ -356,11 +354,6 @@
   .favorites-grid {
     grid-template-columns: 1fr;
   }
-
-  .sanjog-inner-page {
-    background-color: #F8F3EC !important;
-    background-image: none !important;
-  }
 }
 
 @media (max-width: 480px) {
@@ -386,7 +379,7 @@
 .sanjog-inner-page .contact-card:hover,
 .sanjog-inner-page .biodata-top-card:hover,
 .sanjog-inner-page .biodata-card:hover {
-  transform: translateY(-3px) !important;
-  border-color: var(--border) !important;
-  box-shadow: 0 8px 20px rgba(59, 41, 44, 0.08) !important;
+  transform: translateY(-3px);
+  border-color: var(--border);
+  box-shadow: 0 8px 20px rgba(59, 41, 44, 0.08);
 }

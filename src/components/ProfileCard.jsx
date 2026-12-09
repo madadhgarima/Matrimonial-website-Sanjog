@@ -8,7 +8,6 @@ function ProfileCard({
   hasInterest = false,
   onToggleFavorite,
   onSendInterest,
-  onQuickPreview,
   variant = 'match'
 }) {
   const imgSrc = resolveAssetPath(profile.image || profile.photo);
@@ -60,16 +59,7 @@ function ProfileCard({
         )}
 
         <div className="profile-card-actions" style={{ marginTop: 'auto', display: 'flex', gap: '8px' }}>
-          {isApi ? (
-            <button
-              type="button"
-              className="btn btn-outline btn-sm"
-              style={{ flex: 1, textAlign: 'center' }}
-              onClick={() => onQuickPreview && onQuickPreview(profile)}
-            >
-              Inspect API Profile
-            </button>
-          ) : variant === 'favorite' ? (
+          {variant === 'favorite' ? (
             <>
               <Link
                 to={`/messages?contact=${encodeURIComponent(profile.name)}`}

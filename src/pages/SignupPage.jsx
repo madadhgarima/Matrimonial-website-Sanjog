@@ -1,10 +1,10 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth.js';
 import { useToast } from '../hooks/useToast.js';
 import { validateEmailFormat, validatePasswordRequirements } from '../utils/validators.js';
 import { ASSETS } from '../utils/assets.js';
-import GoogleSignInModal, { preloadGoogleOAuth, triggerGoogleOAuth } from '../components/GoogleSignInModal.jsx';
+import { preloadGoogleOAuth, triggerGoogleOAuth } from '../components/GoogleSignInModal.jsx';
 
 function SignupPage() {
   const { activeUser, signup, loginWithGoogle, logout } = useAuth();
@@ -33,26 +33,23 @@ function SignupPage() {
 
   const passwordRules = validatePasswordRequirements(password).rules;
 
+  const handleGoogleSuccess = useCallback(
+    (googleProfile) => {
+      const res = loginWithGoogle(googleProfile);
+      showToast(`Signed in with Google as ${res.account.name}!`, 'success');
+      const targetPath = redirectTarget ? decodeURIComponent(redirectTarget) : '/';
+      const safeTarget = targetPath.startsWith('/') ? targetPath : '/';
+      navigate(safeTarget, { replace: true });
+    },
+    [loginWithGoogle, navigate, redirectTarget, showToast]
+  );
+
   useEffect(() => {
     return preloadGoogleOAuth({
-      onSuccess: (googleProfile) => {
-        const res = loginWithGoogle(googleProfile);
-        showToast(`Signed in with Google as ${res.account.name}!`, 'success');
-        const targetPath = redirectTarget ? decodeURIComponent(redirectTarget) : '/';
-        const safeTarget = targetPath.startsWith('/') ? targetPath : '/';
-        navigate(safeTarget, { replace: true });
-      },
+      onSuccess: handleGoogleSuccess,
       showToast
     });
-  }, [loginWithGoogle, navigate, redirectTarget, showToast]);
-
-  const handleGoogleSuccess = (googleProfile) => {
-    const res = loginWithGoogle(googleProfile);
-    showToast(`Signed in with Google as ${res.account.name}!`, 'success');
-    const targetPath = redirectTarget ? decodeURIComponent(redirectTarget) : '/';
-    const safeTarget = targetPath.startsWith('/') ? targetPath : '/';
-    navigate(safeTarget, { replace: true });
-  };
+  }, [handleGoogleSuccess, showToast]);
 
   const handleGoogleLogin = () => {
     triggerGoogleOAuth({
@@ -422,7 +419,6 @@ function SignupPage() {
           </div>
         </section>
       </div>
-      <GoogleSignInModal />
     </div>
   );
 }

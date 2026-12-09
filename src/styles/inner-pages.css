@@ -33,9 +33,10 @@
 }
 
 .sanjog-inner-page {
+  width: 100%;
   background-color: #F8F3EC !important;
   background-image: none !important;
-  min-height: calc(100vh - 74px);
+  min-height: calc(100vh - 68px);
   display: flex;
   flex-direction: column;
 }
@@ -49,8 +50,8 @@
 .sanjog-inner-page .container,
 .sanjog-inner-page main.main-content.container {
   width: 100%;
-  max-width: 1220px;
-  margin: 0 auto;
+  max-width: 100%;
+  margin: 0;
   padding-left: 28px;
   padding-right: 28px;
   box-sizing: border-box;

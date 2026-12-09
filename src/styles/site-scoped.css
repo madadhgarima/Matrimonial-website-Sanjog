@@ -6,22 +6,23 @@
    ========================================================================== */
 
 .sanjog-inner-page {
+  width: 100%;
   background-color: #F8F3EC !important;
   background-image: none !important;
 }
 
 .sanjog-inner-page .main-content {
   flex: 1;
-  padding-top: 32px;
-  padding-bottom: 40px;
+  padding-top: 24px;
+  padding-bottom: 32px;
 }
 
 .sanjog-inner-page .container,
 .sanjog-inner-page main.main-content.container {
   width: 100%;
-  max-width: 1220px !important;
-  margin: 0 auto;
-  padding: 0 24px;
+  max-width: 100% !important;
+  margin: 0;
+  padding: 0 28px;
   box-sizing: border-box;
 }
 

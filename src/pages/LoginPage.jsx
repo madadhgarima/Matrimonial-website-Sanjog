@@ -4,7 +4,7 @@ import { useAuth } from '../hooks/useAuth.js';
 import { useToast } from '../hooks/useToast.js';
 import { validatePasswordRequirements } from '../utils/validators.js';
 import { ASSETS } from '../utils/assets.js';
-import GoogleSignInModal, { triggerGoogleOAuth } from '../components/GoogleSignInModal.jsx';
+import GoogleSignInModal, { preloadGoogleOAuth, triggerGoogleOAuth } from '../components/GoogleSignInModal.jsx';
 
 function LoginPage() {
   const { activeUser, login, loginWithGoogle, logout } = useAuth();
@@ -35,6 +35,19 @@ function LoginPage() {
       passRef.current.focus();
     }
   }, [prefillEmail]);
+
+  useEffect(() => {
+    return preloadGoogleOAuth({
+      onSuccess: (googleProfile) => {
+        const res = loginWithGoogle(googleProfile);
+        showToast(`Signed in with Google as ${res.account.name}!`, 'success');
+        const targetPath = redirectTarget ? decodeURIComponent(redirectTarget) : '/';
+        const safeTarget = targetPath.startsWith('/') ? targetPath : '/';
+        navigate(safeTarget, { replace: true });
+      },
+      showToast
+    });
+  }, [loginWithGoogle, navigate, redirectTarget, showToast]);
 
   useEffect(() => {
     if (msgType === 'login_required') {

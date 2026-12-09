@@ -5,7 +5,7 @@ import { useToast } from '../hooks/useToast.js';
 import { useDebounce } from '../hooks/useDebounce.js';
 import { fetchCommunityDirectory } from '../services/apiService.js';
 import ProfileCard from '../components/ProfileCard.jsx';
-import '../../find-matches.css';
+import '../styles/find-matches.css';
 
 function FindMatchesPage() {
   const { favorites, toggleFavorite, interests, sendInterest, userProfile } = useMatrimonial();

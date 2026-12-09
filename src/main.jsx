@@ -7,7 +7,7 @@ import { AuthProvider } from './context/AuthContext.jsx';
 import { MatrimonialProvider } from './context/MatrimonialContext.jsx';
 
 // Existing Sanjog design (reused, not redesigned)
-import '../home.css';
+import './styles/home.css';
 import './styles/site-scoped.css';
 import './styles/inner-pages.css';
 import './styles/auth.css';

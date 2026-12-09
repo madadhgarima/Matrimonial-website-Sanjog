@@ -19,9 +19,9 @@
 .sanjog-inner-page .container,
 .sanjog-inner-page main.main-content.container {
   width: 100%;
-  max-width: 1320px !important;
+  max-width: 1240px !important;
   margin: 0 auto;
-  padding: 0 28px;
+  padding: 0 24px;
   box-sizing: border-box;
 }
 

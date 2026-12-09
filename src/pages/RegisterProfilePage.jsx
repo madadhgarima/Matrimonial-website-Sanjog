@@ -6,7 +6,7 @@ import { useToast } from '../hooks/useToast.js';
 import { readImageFileAsDataUrl } from '../services/fileService.js';
 import { calculateAge } from '../utils/dateUtils.js';
 import { resolveAssetPath } from '../utils/assets.js';
-import '../../register.css';
+import '../styles/register.css';
 
 const RELIGION_LABELS = {
   hindu: 'Hindu',

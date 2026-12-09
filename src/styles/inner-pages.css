@@ -49,10 +49,10 @@
 .sanjog-inner-page .container,
 .sanjog-inner-page main.main-content.container {
   width: 100%;
-  max-width: 1320px;
+  max-width: 1240px;
   margin: 0 auto;
-  padding-left: 28px;
-  padding-right: 28px;
+  padding-left: 24px;
+  padding-right: 24px;
   box-sizing: border-box;
 }
 
@@ -326,10 +326,30 @@
 }
 
 @media (max-width: 768px) {
-  .container,
-  main.main-content.container {
+  .sanjog-inner-page .container,
+  .sanjog-inner-page main.main-content.container {
     padding-left: 16px;
     padding-right: 16px;
+  }
+
+  .sanjog-inner-page .filter-form {
+    grid-template-columns: 1fr;
+  }
+
+  .sanjog-inner-page #f-sort {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .sanjog-inner-page .profile-grid,
+  .sanjog-inner-page .chat-container {
+    grid-template-columns: 1fr;
+  }
+
+  .sanjog-inner-page .biodata-top-card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
   }
 
   .favorites-grid {
@@ -339,6 +359,18 @@
   .sanjog-inner-page {
     background-color: #F8F3EC !important;
     background-image: none !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .sanjog-inner-page .container,
+  .sanjog-inner-page main.main-content.container {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .sanjog-inner-page .filter-bar {
+    padding: 16px;
   }
 }
 

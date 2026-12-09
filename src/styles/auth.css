@@ -29,7 +29,7 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 60px 48px;
+  padding: 44px 36px;
 }
 
 .auth-page-scope .left-content {
@@ -54,10 +54,10 @@
 
 .auth-page-scope .hero-text h1 {
   font-family: 'Playfair Display', serif;
-  font-size: 2.75rem;
+  font-size: clamp(1.75rem, 2.8vw, 2.35rem);
   font-weight: 700;
   line-height: 1.25;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
   text-align: center;
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
 }
@@ -90,12 +90,12 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 40px 30px;
+  padding: 28px 24px;
 }
 
 .auth-page-scope .form-box {
   width: 100%;
-  max-width: 420px;
+  max-width: 400px;
 }
 
 .auth-page-scope .brand {
@@ -460,19 +460,19 @@
   font-weight: 500;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .auth-page-scope .login-container {
     flex-direction: column;
   }
 
   .auth-page-scope .left-section {
-    min-height: 280px;
-    padding: 35px 20px;
+    min-height: 240px;
+    padding: 32px 20px;
     justify-content: center;
   }
 
   .auth-page-scope .hero-text h1 {
-    font-size: 1.8rem;
+    font-size: 1.75rem;
   }
 
   .auth-page-scope .features-list {
@@ -480,11 +480,11 @@
   }
 
   .auth-page-scope .right-section {
-    padding: 30px 20px 40px;
+    padding: 24px 16px 36px;
   }
 
   .auth-page-scope .brand-logo-img {
-    width: 75px;
-    height: 75px;
+    width: 72px;
+    height: 72px;
   }
 }

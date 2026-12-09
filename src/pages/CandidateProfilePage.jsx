@@ -5,7 +5,7 @@ import { findStoredCandidateProfile } from '../services/storageService.js';
 import { useMatrimonial } from '../hooks/useMatrimonial.js';
 import { resolveAssetPath } from '../utils/assets.js';
 import Modal from '../components/Modal.jsx';
-import '../../profile.css';
+import '../styles/profile.css';
 
 const DEFAULT_AVATAR_PATH = 'images/default-avatar.svg';
 

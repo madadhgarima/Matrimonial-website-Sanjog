@@ -6,7 +6,7 @@ import { useToast } from '../hooks/useToast.js';
 import { formatDate } from '../utils/dateUtils.js';
 import { resolveAssetPath } from '../utils/assets.js';
 import Modal from '../components/Modal.jsx';
-import '../../profile.css';
+import '../styles/profile.css';
 
 const DEFAULT_AVATAR_PATH = 'images/default-avatar.svg';
 

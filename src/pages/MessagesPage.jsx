@@ -4,7 +4,7 @@ import { CHAT_CONTACTS } from '../data/initialData.js';
 import { useMatrimonial } from '../hooks/useMatrimonial.js';
 import { useToast } from '../hooks/useToast.js';
 import { resolveAssetPath } from '../utils/assets.js';
-import '../../message.css';
+import '../styles/message.css';
 
 function MessagesPage() {
   const { threads, sendMessage, userProfile } = useMatrimonial();

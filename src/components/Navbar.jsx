@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth.js';
 import logoImg from '../../loginimages/logo.jpeg';
@@ -6,19 +6,49 @@ import logoImg from '../../loginimages/logo.jpeg';
 /**
  * Navbar Component
  * Renders the top navigation bar with brand logo, navigation links,
- * mobile menu toggle, and dynamic login / user profile action buttons.
+ * responsive mobile drawer toggle, and dynamic login / user profile action buttons.
  */
 function Navbar() {
   const { activeUser, logout } = useAuth();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
+  const navRef = useRef(null);
 
   const isHomeRoute = location.pathname === '/' || location.pathname === '/index.html';
   const isProfileRoute =
     location.pathname === '/my-profile' || location.pathname.startsWith('/profile');
   const isFavoritesRoute =
     location.pathname === '/favorites' || location.pathname === '/shortlisted';
+
+  useEffect(() => {
+    setIsMenuOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    if (!isMenuOpen) return undefined;
+
+    const handleOutsideClick = (event) => {
+      if (navRef.current && !navRef.current.contains(event.target)) {
+        setIsMenuOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setIsMenuOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleOutsideClick);
+    document.addEventListener('touchstart', handleOutsideClick);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideClick);
+      document.removeEventListener('touchstart', handleOutsideClick);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isMenuOpen]);
 
   const handleLogout = (e) => {
     if (e) e.preventDefault();
@@ -30,9 +60,9 @@ function Navbar() {
   const firstName = activeUser?.name ? activeUser.name.split(' ')[0] : 'My Profile';
 
   return (
-    <header className="navbar">
+    <header className="navbar" ref={navRef}>
       <div className="container nav-container">
-        {/* Sanjog Brand Identity (Logo Image + Romantic Serif Font) */}
+        {/* Sanjog Brand Identity */}
         <Link
           to="/"
           className="brand-logo"
@@ -46,20 +76,24 @@ function Navbar() {
           </div>
         </Link>
 
-        {/* Pure CSS Mobile Hamburger Checkbox Toggle */}
-        <input
-          type="checkbox"
-          id="nav-toggle"
-          className="nav-toggle"
-          checked={isMenuOpen}
-          onChange={(e) => setIsMenuOpen(e.target.checked)}
-        />
-        <label htmlFor="nav-toggle" className="nav-toggle-label" aria-label="Toggle Navigation">
-          <span></span>
-        </label>
+        {/* Accessible Mobile Hamburger Toggle Button */}
+        <button
+          type="button"
+          className={`nav-toggle-btn${isMenuOpen ? ' open' : ''}`}
+          aria-expanded={isMenuOpen}
+          aria-controls="primary-nav-menu"
+          aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          onClick={() => setIsMenuOpen((prev) => !prev)}
+        >
+          <span aria-hidden="true">{isMenuOpen ? '✕' : '☰'}</span>
+        </button>
 
         {/* Main Navigation Links */}
-        <nav className="nav-menu" aria-label="Primary Navigation">
+        <nav
+          id="primary-nav-menu"
+          className={`nav-menu${isMenuOpen ? ' nav-menu-open' : ''}`}
+          aria-label="Primary Navigation"
+        >
           <NavLink
             to="/"
             end
@@ -117,6 +151,39 @@ function Navbar() {
           >
             Help &amp; Support
           </NavLink>
+
+          {/* Mobile Drawer Account Actions */}
+          <div className="nav-mobile-actions">
+            {activeUser ? (
+              <button
+                type="button"
+                className="btn btn-primary btn-sm nav-logout-btn"
+                onClick={handleLogout}
+                style={{ cursor: 'pointer', border: 'none', width: '100%', justifyContent: 'center' }}
+              >
+                <span>Logout ({firstName})</span> <span>🚪</span>
+              </button>
+            ) : (
+              <>
+                <Link
+                  to="/login"
+                  className="btn btn-outline btn-sm"
+                  onClick={() => setIsMenuOpen(false)}
+                  style={{ width: '100%', justifyContent: 'center' }}
+                >
+                  Login
+                </Link>
+                <Link
+                  to="/signup"
+                  className="btn btn-primary btn-sm"
+                  onClick={() => setIsMenuOpen(false)}
+                  style={{ width: '100%', justifyContent: 'center' }}
+                >
+                  Register
+                </Link>
+              </>
+            )}
+          </div>
         </nav>
 
         {/* Desktop Action Buttons */}

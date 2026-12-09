@@ -1,7 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { validateEmailFormat } from '../utils/validators.js';
 import { useToast } from '../hooks/useToast.js';
-import '../../help-support.css';
+import '../styles/help-support.css';
 
 function HelpSupportPage() {
   const { showToast } = useToast();

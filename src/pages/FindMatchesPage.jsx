@@ -219,7 +219,7 @@ function FindMatchesPage() {
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-          marginBottom: '24px',
+          marginBottom: '14px',
           flexWrap: 'wrap',
           gap: '10px'
         }}

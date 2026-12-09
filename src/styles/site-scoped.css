@@ -13,8 +13,8 @@
 
 .sanjog-inner-page .main-content {
   flex: 1;
-  padding-top: 24px;
-  padding-bottom: 32px;
+  padding-top: 10px;
+  padding-bottom: 24px;
 }
 
 .sanjog-inner-page .container,
@@ -22,7 +22,7 @@
   width: 100%;
   max-width: 100% !important;
   margin: 0;
-  padding: 0 28px;
+  padding: 0 16px;
   box-sizing: border-box;
 }
 
@@ -43,14 +43,14 @@
 
 .sanjog-inner-page .page-title {
   font-family: var(--font-heading);
-  font-size: clamp(1.5rem, 2.2vw, 1.85rem);
+  font-size: clamp(1.75rem, 2.2vw, 2.1rem);
   color: var(--text-dark);
   margin-bottom: 4px;
 }
 
 .sanjog-inner-page .page-subtitle {
   color: var(--text-muted);
-  font-size: 14.5px;
+  font-size: 15px;
 }
 
 .sanjog-inner-page .btn {
@@ -360,8 +360,8 @@
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 20px 24px;
-  margin-bottom: 24px;
+  padding: 16px 20px;
+  margin-bottom: 14px;
   box-shadow: var(--shadow-sm);
 }
 

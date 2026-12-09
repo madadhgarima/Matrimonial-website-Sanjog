@@ -43,8 +43,8 @@
 
 .main-content {
   flex: 1;
-  padding-top: 24px;
-  padding-bottom: 32px;
+  padding-top: 10px;
+  padding-bottom: 24px;
 }
 
 .sanjog-inner-page .container,
@@ -52,8 +52,8 @@
   width: 100%;
   max-width: 100%;
   margin: 0;
-  padding-left: 28px;
-  padding-right: 28px;
+  padding-left: 16px;
+  padding-right: 16px;
   box-sizing: border-box;
 }
 
@@ -177,8 +177,8 @@
   background: #ffffff;
   border: 1.5px solid #D4A373 !important;
   border-radius: var(--radius-md);
-  padding: 18px 20px;
-  margin-bottom: 22px;
+  padding: 16px 20px;
+  margin-bottom: 14px;
   box-shadow: 0 6px 24px rgba(212, 163, 115, 0.14), 0 2px 8px rgba(141, 63, 80, 0.05);
   position: relative;
 }

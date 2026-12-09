@@ -326,11 +326,30 @@
 }
 
 @media (max-width: 768px) {
-
-  .container,
-  main.main-content.container {
+  .sanjog-inner-page .container,
+  .sanjog-inner-page main.main-content.container {
     padding-left: 16px;
     padding-right: 16px;
+  }
+
+  .sanjog-inner-page .filter-form {
+    grid-template-columns: 1fr;
+  }
+
+  .sanjog-inner-page #f-sort {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .sanjog-inner-page .profile-grid,
+  .sanjog-inner-page .chat-container {
+    grid-template-columns: 1fr;
+  }
+
+  .sanjog-inner-page .biodata-top-card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
   }
 
   .favorites-grid {
@@ -340,6 +359,18 @@
   .sanjog-inner-page {
     background-color: #F8F3EC !important;
     background-image: none !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .sanjog-inner-page .container,
+  .sanjog-inner-page main.main-content.container {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .sanjog-inner-page .filter-bar {
+    padding: 16px;
   }
 }
 
